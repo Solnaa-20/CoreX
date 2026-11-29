@@ -20,7 +20,12 @@ checkLogin();
 
 <ul>
     <li><a href="profile.php">My Profile</a></li>
+
+
+<?php if ($_SESSION['role'] == 'admin') { ?>
     <li><a href="admin.php">Admin Dashboard</a></li>
+<?php } ?>
+
     <li><a href="logout.php">Logout</a></li>
 </ul>
 
