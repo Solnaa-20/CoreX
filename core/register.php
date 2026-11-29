@@ -19,9 +19,13 @@ if (isset($_POST['register'])) {
 
     mysqli_stmt_store_result($stmt);
 
-    if (mysqli_stmt_num_rows($stmt) > 0) {
-        echo "This email is already registered.";
-  } else {
+   if (mysqli_stmt_num_rows($stmt) > 0) {
+    echo "This email is already registered.";
+    mysqli_stmt_close($stmt);
+
+} else {
+
+    mysqli_stmt_close($stmt);
 
     // Hash the password
     $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
@@ -42,8 +46,6 @@ if (isset($_POST['register'])) {
     mysqli_stmt_close($stmt);
 }
     }
-
-    mysqli_stmt_close($stmt);
 }
 
 ?>
