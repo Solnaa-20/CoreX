@@ -7,9 +7,14 @@ if (isset($_POST['register'])) {
     $email = $_POST['email'];
     $password = $_POST['password'];
 
+
     if (empty($name) || empty($email) || empty($password)) {
-        echo "Please fill in all fields.";
-    }else {
+    echo "Please fill in all fields.";
+
+    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        echo "Please enter a valid email address.";
+
+    } else {
 
     $stmt = mysqli_prepare($conn, "SELECT user_id FROM users WHERE email = ?");
 

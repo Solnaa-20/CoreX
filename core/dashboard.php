@@ -19,7 +19,14 @@ checkLogin();
     <h3>Navigation</h3>
 
 <ul>
-    <li><a href="profile.php">My Profile</a></li>
+    <li><a href="../modules/logiclab/logiclab.php">LogicLab</a></li>
+
+    <li><a href="../modules/cipherlab/cipherlab.php">CipherLab</a></li>
+
+    <li><a href="../modules/algolab/algolab.php">AlgoLab</a></li>
+
+    <li><a href="../modules/challenges/challenges.php">Challenge Arena</a></li>
+        <li><a href="profile.php">My Profile</a></li>
 
 
 <?php if ($_SESSION['role'] == 'admin') { ?>

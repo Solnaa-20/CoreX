@@ -6,8 +6,8 @@ session_start();
 
 if (isset($_POST['login'])) {
 
-    $email = $_POST['email'];
-    $password = $_POST['password'];
+    $email = trim($_POST['email'] ?? '');
+    $password = $_POST['password'] ?? '';
 
     // Find the user with this email
     $stmt = mysqli_prepare($conn,
@@ -26,6 +26,7 @@ if (isset($_POST['login'])) {
 
         // Verify the password
         if (password_verify($password, $user['password_hash'])) {
+            session_regenerate_id(true);
 
             // Store user information in the session
             $_SESSION['user_id'] = $user['user_id'];

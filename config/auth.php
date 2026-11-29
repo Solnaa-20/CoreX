@@ -6,7 +6,7 @@ session_start();
 // Checks if user is logged in
 function checkLogin() {
     if (!isset($_SESSION['user_id'])) {
-        header("Location: login.php");
+        header("Location: /CoreX/core/login.php");
         exit();
     }
 }
@@ -15,8 +15,8 @@ function checkLogin() {
 function checkAdmin() {
     checkLogin();
 
-    if ($_SESSION['role'] != 'admin') {
-        header("Location: dashboard.php");
+    if ($_SESSION['role'] !== 'admin') {
+        header("Location: /CoreX/core/dashboard.php");
         exit();
     }
 }
@@ -25,8 +25,8 @@ function checkAdmin() {
 function checkStudent() {
     checkLogin();
 
-    if ($_SESSION['role'] != 'student') {
-        header("Location: dashboard.php");
+    if ($_SESSION['role'] !== 'student') {
+        header("Location: /CoreX/core/dashboard.php");
         exit();
     }
 }
