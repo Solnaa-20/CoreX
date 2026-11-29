@@ -53,8 +53,11 @@ if (isset($_POST['login'])) {
 <html>
 <head>
     <title>CoreX Login</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
+
+    <div class="auth-container">
 
     <h1>Login to CoreX</h1>
 
@@ -73,6 +76,7 @@ if (isset($_POST['login'])) {
         <button type="submit" name="login">Login</button>
 
     </form>
+</div>
 
 </body>
 </html>

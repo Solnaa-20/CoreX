@@ -62,9 +62,13 @@ if (isset($_POST['register'])) {
 </head>
 <body>
 
-    <h1>Create an Account</h1>
+    <div class="auth-container">
+
+    <h1>Login to CoreX</h1>
 
     <form method="POST" action="">
+
+    <h1>Create an Account</h1>
 
         <label>Full Name:</label>
         <input type="text" name="name" required>
@@ -84,6 +88,7 @@ if (isset($_POST['register'])) {
         <button type="submit" name="register">Register</button>
 
     </form>
+</div>
 
 </body>
 </html>

@@ -1,0 +1,143 @@
+/* General page styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f5fb;
+    color: #22223b;
+    line-height: 1.6;
+    padding: 30px;
+}
+
+/* Main headings */
+h1 {
+    color: #25234a;
+    margin-bottom: 15px;
+}
+
+h2,
+h3 {
+    color: #39356b;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+/* Links */
+a {
+    color: #6655cc;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Buttons */
+button {
+    background-color: #6655cc;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background-color: #5141ad;
+}
+
+/* Form fields */
+input {
+    padding: 11px;
+    border: 1px solid #d5d5e5;
+    border-radius: 7px;
+    width: 100%;
+    margin-top: 6px;
+    margin-bottom: 15px;
+}
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    margin-top: 15px;
+}
+
+th,
+td {
+    padding: 12px;
+    border: 1px solid #e1e1ed;
+    text-align: left;
+}
+
+th {
+    background-color: #39356b;
+    color: white;
+}
+
+
+/* Authentication form layout */
+.auth-container {
+    max-width: 420px;
+    margin: 60px auto;
+    padding: 35px;
+    background-color: white;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+.auth-container h1 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.auth-container button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+
+/* Dashboard layout */
+.dashboard-container {
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+.welcome-card {
+    background-color: #39356b;
+    color: white;
+    padding: 30px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+}
+
+.welcome-card h1,
+.welcome-card h2 {
+    color: white;
+}
+
+.dashboard-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.dashboard-card ul {
+    padding-left: 20px;
+}
+
+.dashboard-card li {
+    margin-bottom: 12px;
+}
+
+.dashboard-card a {
+    font-weight: bold;
+}
