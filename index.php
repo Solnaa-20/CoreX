@@ -7,22 +7,23 @@
 </head>
 <body>
 
-    <h1>Welcome to CoreX!</h1>
+    <div class="home-container">
+        <div class="home-card">
+            <h1>Welcome to CoreX!</h1>
 
-    <h2>Interactive Technology Workshop</h2>
+            <h2>Interactive Technology Workshop</h2>
 
-    <p>
-        Explore technology, practise your skills and learn
-        through interactive activities.
-    </p>
+            <p>
+                Explore technology, practise your skills and learn
+                through interactive activities.
+            </p>
 
-    <h3>Get Started</h3>
-
-    <a href="core/register.php">Create an Account</a>
-
-    <br><br>
-
-    <a href="core/login.php">Login</a>
+            <div class="home-links">
+                <a href="core/register.php">Create an Account</a>
+                <a href="core/login.php">Login</a>
+            </div>
+        </div>
+    </div>
 
 </body>
 </html>

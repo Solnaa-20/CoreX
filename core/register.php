@@ -1,94 +1,143 @@
+
 <?php
 include "../config/database.php";
 
+$message = "";
+
 if (isset($_POST['register'])) {
 
-    $name = $_POST['name'];
-    $email = $_POST['email'];
-    $password = $_POST['password'];
+    // Get and clean the submitted values
+    $name = trim($_POST['name'] ?? '');
+    $email = trim($_POST['email'] ?? '');
+    $password = $_POST['password'] ?? '';
 
-
+    // Check that all fields are filled
     if (empty($name) || empty($email) || empty($password)) {
-    echo "Please fill in all fields.";
+
+        $message = "Please fill in all fields.";
 
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        echo "Please enter a valid email address.";
+
+        $message = "Please enter a valid email address.";
 
     } else {
 
-    $stmt = mysqli_prepare($conn, "SELECT user_id FROM users WHERE email = ?");
+        // Check whether the email is already registered
+        $stmt = mysqli_prepare(
+            $conn,
+            "SELECT user_id FROM users WHERE email = ?"
+        );
 
-    mysqli_stmt_bind_param($stmt, "s", $email);
+        mysqli_stmt_bind_param($stmt, "s", $email);
+        mysqli_stmt_execute($stmt);
+        mysqli_stmt_store_result($stmt);
 
-    mysqli_stmt_execute($stmt);
+        if (mysqli_stmt_num_rows($stmt) > 0) {
 
-    mysqli_stmt_store_result($stmt);
+            $message = "This email is already registered.";
 
-   if (mysqli_stmt_num_rows($stmt) > 0) {
-    echo "This email is already registered.";
-    mysqli_stmt_close($stmt);
+            mysqli_stmt_close($stmt);
 
-} else {
+        } else {
 
-    mysqli_stmt_close($stmt);
+            mysqli_stmt_close($stmt);
 
-    // Hash the password
-    $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+            // Hash the password
+            $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
 
-    // Insert user details into the database
-    $stmt = mysqli_prepare($conn,
-        "INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)"
-    );
+            // Insert the new user into the database
+            $stmt = mysqli_prepare(
+                $conn,
+                "INSERT INTO users (name, email, password_hash)
+                 VALUES (?, ?, ?)"
+            );
 
-    mysqli_stmt_bind_param($stmt, "sss", $name, $email, $hashedPassword);
+            mysqli_stmt_bind_param(
+                $stmt,
+                "sss",
+                $name,
+                $email,
+                $hashedPassword
+            );
 
-    if (mysqli_stmt_execute($stmt)) {
-        echo "Registration successful!";
-    } else {
-        echo "Registration failed. Please try again.";
+            if (mysqli_stmt_execute($stmt)) {
+
+                $message = "Registration successful! You can now log in.";
+
+            } else {
+
+                $message = "Registration failed. Please try again.";
+
+            }
+
+            mysqli_stmt_close($stmt);
+        }
     }
-
-    mysqli_stmt_close($stmt);
 }
-    }
-}
-
 ?>
 
 <!DOCTYPE html>
 <html>
 <head>
     <title>CoreX Registration</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
 </head>
+
 <body>
 
     <div class="auth-container">
 
-    <h1>Login to CoreX</h1>
+        <h1>Create an Account</h1>
 
-    <form method="POST" action="">
+        <?php if (!empty($message)) { ?>
+            <p><?php echo htmlspecialchars($message); ?></p>
+        <?php } ?>
 
-    <h1>Create an Account</h1>
+        <form method="POST" action="">
 
-        <label>Full Name:</label>
-        <input type="text" name="name" required>
+            <label for="name">Full Name</label>
+            <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Enter your full name"
+                required
+            >
 
-        <br><br>
+            <label for="email">Email Address</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email"
+                required
+            >
 
-        <label>Email:</label>
-        <input type="email" name="email" required>
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Create a password"
+                required
+            >
 
-        <br><br>
+            <button type="submit" name="register">
+                Register
+            </button>
 
-        <label>Password:</label>
-        <input type="password" name="password" required>
+        </form>
 
-        <br><br>
+        <p>
+            Already have an account?
+            <a href="login.php">Login here</a>
+        </p>
 
-        <button type="submit" name="register">Register</button>
+        <p>
+            <a href="../index.php">Back to Home</a>
+        </p>
 
-    </form>
-</div>
+    </div>
 
 </body>
 </html>

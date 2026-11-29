@@ -26,9 +26,10 @@ $challengeResult = mysqli_query($conn, $challengeQuery);
 <html>
 <head>
     <title>CoreX Admin Dashboard</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
-
+    <div class="admin-container">
     <h1>CoreX Admin Dashboard</h1>
 
     <h2>Welcome, <?php echo htmlspecialchars($_SESSION['name']); ?>!</h2>
@@ -103,6 +104,7 @@ $challengeResult = mysqli_query($conn, $challengeQuery);
     <br><br>
 
     <a href="logout.php">Logout</a>
+    </div>
 
 </body>
 </html>
