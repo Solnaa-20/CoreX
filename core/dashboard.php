@@ -16,12 +16,21 @@ checkLogin();
 <body>
 
     <h1>Welcome to CoreX!</h1>
+    <h3>Navigation</h3>
+
+<ul>
+    <li><a href="profile.php">My Profile</a></li>
+    <li><a href="admin.php">Admin Dashboard</a></li>
+    <li><a href="logout.php">Logout</a></li>
+</ul>
 
     <h2>
         Hello, <?php echo htmlspecialchars($_SESSION['name']); ?>!
     </h2>
 
     <p>You have successfully logged in.</p>
+    <br>
+    <a href="logout.php">Logout</a>
 
 </body>
 </html>
