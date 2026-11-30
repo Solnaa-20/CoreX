@@ -1,0 +1,685 @@
+/* =====================================
+   1. COLOURS AND GENERAL SETTINGS
+===================================== */
+
+:root {
+    --background: #080d1b;
+    --panel: #111a2e;
+    --panel-light: #192641;
+
+    --blue: #00d4ff;
+    --purple: #a855f7;
+    --green: #39ff88;
+    --amber: #ffbd59;
+
+    --text: #f1f5ff;
+    --muted: #94a3b8;
+    --border: #263653;
+
+    --shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background:
+        radial-gradient(circle at top right, rgba(0, 212, 255, 0.07), transparent 30%),
+        var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+
+/* =====================================
+   2. MAIN PAGE
+===================================== */
+
+.page-shell {
+    width: min(1250px, 94%);
+    margin: auto;
+}
+
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    color: var(--blue);
+    font-size: 21px;
+    font-weight: bold;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+.brand-divider {
+    color: var(--purple);
+}
+
+.system-status {
+    color: var(--green);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 9px var(--green);
+}
+
+
+/* =====================================
+   3. INTRODUCTION
+===================================== */
+
+.hero {
+    text-align: center;
+    padding: 30px 15px 22px;
+}
+
+.eyebrow {
+    color: var(--blue);
+    letter-spacing: 3px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    margin: 8px 0;
+    color: white;
+}
+
+.hero h1 span {
+    color: var(--blue);
+}
+
+.hero-copy {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+
+/* =====================================
+   4. NAVIGATION TABS
+===================================== */
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    padding: 8px;
+    margin-bottom: 20px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.tab-button {
+    flex: 1;
+    padding: 12px 10px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    font-weight: bold;
+    transition: 0.25s;
+}
+
+.tab-button:hover {
+    color: var(--blue);
+    background: var(--panel-light);
+}
+
+.tab-button.active {
+    background: linear-gradient(135deg, #123b68, #31205e);
+    color: white;
+    border-color: var(--blue);
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.15);
+}
+
+.tab-number {
+    margin-right: 8px;
+    color: var(--blue);
+}
+
+
+/* =====================================
+   5. CONTENT PANELS
+===================================== */
+
+.tool-panel {
+    padding: 24px;
+    margin-bottom: 22px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    animation: panelIn 0.3s ease;
+}
+
+.tool-panel[hidden] {
+    display: none;
+}
+
+@keyframes panelIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.section-heading h2 {
+    color: var(--blue);
+    font-size: 27px;
+    margin: 0;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.section-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 13px;
+    background: #142c4a;
+    color: var(--purple);
+    font-size: 25px;
+}
+
+
+/* =====================================
+   6. CAESAR LAYOUT
+===================================== */
+
+/* Two columns:
+   Left = input and result
+   Right = Caesar wheel */
+
+.caesar-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: stretch;
+}
+
+.caesar-layout .form-card {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.caesar-layout .result-card {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.caesar-layout .wheel-card {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+}
+
+
+/* =====================================
+   7. SUBSTITUTION AND BINARY LAYOUT
+===================================== */
+
+.tool-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    align-items: stretch;
+}
+
+
+/* =====================================
+   8. INPUT AND RESULT CARDS
+===================================== */
+
+.form-card,
+.result-card {
+    min-width: 0;
+    padding: 20px;
+    background: var(--panel-light);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+}
+
+.result-card {
+    background: #0c1426;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.helper-text {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+textarea,
+input[type="text"] {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #080f20;
+    color: var(--text);
+    outline: none;
+    transition: 0.2s;
+}
+
+textarea {
+    min-height: 125px;
+    resize: vertical;
+}
+
+textarea:focus,
+input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 12px rgba(0, 212, 255, 0.15);
+}
+
+textarea[readonly] {
+    background: #0a1223;
+}
+
+.card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.card-heading h3 {
+    margin: 0;
+    color: var(--text);
+    font-size: 17px;
+}
+
+.mini-label {
+    color: var(--green);
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+
+/* =====================================
+   9. SHIFT CONTROL
+===================================== */
+
+.shift-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 18px;
+}
+
+.shift-heading label {
+    margin: 0;
+}
+
+#shiftDisplay {
+    color: var(--amber);
+    font-weight: bold;
+    font-size: 18px;
+}
+
+input[type="range"] {
+    width: 100%;
+    margin: 12px 0 4px;
+    accent-color: var(--blue);
+    cursor: pointer;
+}
+
+.range-labels {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+
+/* =====================================
+   10. BUTTONS
+===================================== */
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.primary-button,
+.secondary-button {
+    flex: 1;
+    min-width: 0;
+    padding: 11px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.25s;
+}
+
+.primary-button {
+    border: none;
+    background: linear-gradient(135deg, var(--blue), var(--purple));
+    color: #080d1b;
+}
+
+.primary-button:hover {
+    box-shadow: 0 0 18px rgba(0, 212, 255, 0.35);
+    transform: translateY(-2px);
+}
+
+.secondary-button {
+    border: 1px solid var(--blue);
+    background: transparent;
+    color: var(--blue);
+}
+
+.secondary-button:hover {
+    background: rgba(0, 212, 255, 0.1);
+}
+
+.full-button {
+    width: 100%;
+    margin-top: 12px;
+}
+
+
+/* =====================================
+   11. CAESAR WHEEL CARD
+===================================== */
+
+.wheel-card {
+    min-width: 0;
+    padding: 18px;
+    background: #0b1426;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.wheel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.wheel-heading h3 {
+    margin: 0;
+    color: var(--blue);
+    font-size: 19px;
+}
+
+.wheel-heading p {
+    margin: 5px 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.wheel-status {
+    color: var(--green);
+    font-size: 10px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    font-weight: bold;
+}
+
+
+/* =====================================
+   12. INTERACTIVE CAESAR WHEEL
+===================================== */
+
+.wheel-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px 0;
+    min-width: 0;
+}
+
+.cipher-wheel {
+    width: min(100%, 390px);
+    aspect-ratio: 1;
+    position: relative;
+    border: 2px solid var(--blue);
+    border-radius: 50%;
+    background: radial-gradient(circle, #172641, #080d1b);
+    box-shadow:
+        0 0 25px rgba(0, 212, 255, 0.15),
+        inset 0 0 25px rgba(168, 85, 247, 0.1);
+}
+
+.cipher-wheel .wheel-ring {
+    position: absolute;
+    border-radius: 50%;
+    inset: 0;
+}
+
+.cipher-wheel .outer-ring {
+    border: 2px solid rgba(0, 212, 255, 0.5);
+}
+
+.cipher-wheel .inner-ring {
+    inset: 15%;
+    border: 2px solid var(--purple);
+    transition: transform 0.15s ease-out;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+}
+
+.cipher-wheel .inner-ring:active {
+    cursor: grabbing;
+}
+
+.wheel-letter {
+    position: absolute;
+    color: var(--text);
+    font-size: clamp(10px, 1.2vw, 14px);
+    font-weight: bold;
+    user-select: none;
+    pointer-events: none;
+}
+
+.wheel-letter.highlight {
+    color: var(--green);
+    text-shadow: 0 0 10px var(--green);
+}
+
+.cipher-wheel .wheel-center {
+    position: absolute;
+    inset: 37%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: #111a2e;
+    border: 2px solid var(--blue);
+    color: var(--blue);
+    text-align: center;
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+}
+
+.center-small {
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.cipher-wheel .wheel-center strong {
+    font-size: clamp(12px, 1.5vw, 18px);
+}
+
+.wheel-caption {
+    text-align: center;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin: 5px 0 0;
+}
+
+.wheel-caption span {
+    color: var(--amber);
+    padding: 0 5px;
+}
+
+
+/* =====================================
+   13. FOOTER
+===================================== */
+
+.site-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 20px 0;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+
+/* =====================================
+   14. TABLET RESPONSIVENESS
+===================================== */
+
+@media (max-width: 900px) {
+
+    .caesar-layout {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .caesar-layout .wheel-card {
+        grid-column: 1 / -1;
+        grid-row: 3;
+    }
+
+    .cipher-wheel {
+        width: min(100%, 360px);
+    }
+
+}
+
+
+/* =====================================
+   15. MOBILE RESPONSIVENESS
+===================================== */
+
+@media (max-width: 600px) {
+
+    .page-shell {
+        width: 94%;
+    }
+
+    .site-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero {
+        padding: 22px 8px;
+    }
+
+    .tabs {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .tool-panel {
+        padding: 15px;
+    }
+
+    .section-heading h2 {
+        font-size: 23px;
+    }
+
+    .tool-grid,
+    .caesar-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .caesar-layout .form-card,
+    .caesar-layout .result-card,
+    .caesar-layout .wheel-card {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .wheel-card {
+        padding: 14px;
+    }
+
+    .cipher-wheel {
+        width: min(100%, 330px);
+    }
+
+    .button-row {
+        flex-direction: column;
+    }
+
+    .button-row button {
+        width: 100%;
+    }
+
+    .site-footer {
+        flex-direction: column;
+    }
+
+}
