@@ -526,3 +526,259 @@ clearBinary.addEventListener("click", function () {
     binaryInput.value = "";
     binaryResult.value = "";
 });
+
+
+// ==========================================
+// 20. SAVE AND LOAD EXPERIMENTS
+// ==========================================
+
+const experimentTitle = document.getElementById("experimentTitle");
+const saveExperimentBtn = document.getElementById("saveExperimentBtn");
+const loadExperimentsBtn = document.getElementById("loadExperimentsBtn");
+const experimentStatus = document.getElementById("experimentStatus");
+const savedExperiments = document.getElementById("savedExperiments");
+
+const API_URL = "cipherlab_api.php";
+
+
+// ==========================================
+// 21. GET CURRENT EXPERIMENT DATA
+// ==========================================
+
+function getCurrentExperiment() {
+
+    const activeTab = document.querySelector(".tab-button.active")
+        .getAttribute("data-tab");
+
+    let experimentData = {};
+
+    if (activeTab === "caesar") {
+
+        experimentData = {
+            cipher: "caesar",
+            input: caesarMessage.value,
+            result: caesarResult.value,
+            shift: Number(shift.value)
+        };
+
+    } else if (activeTab === "substitution") {
+
+        experimentData = {
+            cipher: "substitution",
+            input: subMessage.value,
+            result: subResult.value,
+            key: subKey.value
+        };
+
+    } else if (activeTab === "binary") {
+
+        experimentData = {
+            cipher: "binary",
+            input: binaryInput.value,
+            result: binaryResult.value
+        };
+
+    }
+
+    return experimentData;
+}
+
+
+// ==========================================
+// 22. SAVE EXPERIMENT
+// ==========================================
+
+saveExperimentBtn.addEventListener("click", async function () {
+
+    const title = experimentTitle.value.trim();
+    const experimentData = getCurrentExperiment();
+
+    if (title === "") {
+        experimentStatus.textContent = "Please enter an experiment title.";
+        return;
+    }
+
+    if (experimentData.input.trim() === "" ||
+        experimentData.result.trim() === "") {
+
+        experimentStatus.textContent =
+            "Please enter a message and generate a result first.";
+
+        return;
+    }
+
+    try {
+
+        experimentStatus.textContent = "Saving experiment...";
+
+        const response = await fetch(API_URL, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                title: title,
+                experiment_data: experimentData
+            })
+
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Could not save experiment.");
+        }
+
+        experimentStatus.textContent = data.message;
+
+        experimentTitle.value = "";
+
+    } catch (error) {
+
+        experimentStatus.textContent = error.message;
+
+    }
+
+});
+
+
+// ==========================================
+// 23. LOAD SAVED EXPERIMENTS
+// ==========================================
+
+loadExperimentsBtn.addEventListener("click", async function () {
+
+    savedExperiments.textContent = "";
+    experimentStatus.textContent = "Loading experiments...";
+
+    try {
+
+        const response = await fetch(API_URL);
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Could not load experiments.");
+        }
+
+        const experiments = data.data;
+
+        if (!Array.isArray(experiments) || experiments.length === 0) {
+
+            experimentStatus.textContent = "You have no saved experiments yet.";
+            return;
+
+        }
+
+        experimentStatus.textContent =
+            experiments.length + " saved experiment(s) found.";
+
+        experiments.forEach(function (experiment) {
+
+            const experimentCard = document.createElement("div");
+            const title = document.createElement("h3");
+            const details = document.createElement("p");
+            const loadButton = document.createElement("button");
+
+            experimentCard.className = "form-card";
+
+            title.textContent = experiment.title;
+
+            details.textContent =
+                "Type: " + experiment.experiment_data.cipher;
+
+            loadButton.type = "button";
+            loadButton.className = "secondary-button";
+            loadButton.textContent = "Open Experiment";
+
+            loadButton.addEventListener("click", function () {
+
+                openExperiment(experiment);
+
+            });
+
+            experimentCard.appendChild(title);
+            experimentCard.appendChild(details);
+            experimentCard.appendChild(loadButton);
+
+            savedExperiments.appendChild(experimentCard);
+
+        });
+
+    } catch (error) {
+
+        experimentStatus.textContent = error.message;
+
+    }
+
+});
+
+
+// ==========================================
+// 24. OPEN A SAVED EXPERIMENT
+// ==========================================
+
+function openExperiment(experiment) {
+
+    const data = experiment.experiment_data;
+
+    if (data.cipher === "caesar") {
+
+        switchTab("caesar");
+
+        caesarMessage.value = data.input || "";
+        caesarResult.value = data.result || "";
+
+        shift.value = data.shift ?? 3;
+
+        updateWheel();
+
+    } else if (data.cipher === "substitution") {
+
+        switchTab("substitution");
+
+        subMessage.value = data.input || "";
+        subResult.value = data.result || "";
+        subKey.value = data.key || "";
+
+    } else if (data.cipher === "binary") {
+
+        switchTab("binary");
+
+        binaryInput.value = data.input || "";
+        binaryResult.value = data.result || "";
+
+    }
+
+    experimentStatus.textContent =
+        "Opened: " + experiment.title;
+
+}
+
+
+// ==========================================
+// 25. SWITCH TABS PROGRAMMATICALLY
+// ==========================================
+
+function switchTab(tabName) {
+
+    tabButtons.forEach(function (button) {
+
+        button.classList.remove("active");
+
+        if (button.getAttribute("data-tab") === tabName) {
+            button.classList.add("active");
+        }
+
+    });
+
+    panels.forEach(function (panel) {
+
+        panel.hidden = panel.id !== tabName;
+
+    });
+
+}
