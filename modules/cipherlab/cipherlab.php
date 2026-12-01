@@ -490,6 +490,58 @@
         </section>
 
 
+    <!-- MY SAVED EXPERIMENTS -->
+    <section class="experiments-section">
+
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">PERSONAL WORKSPACE</p>
+                <h2>My Experiments</h2>
+                <p>Save your cipher work and revisit it later.</p>
+            </div>
+        </div>
+
+        <div class="form-card">
+
+            <label for="experimentTitle">
+                Experiment title
+            </label>
+
+            <input
+                type="text"
+                id="experimentTitle"
+                placeholder="e.g. My Caesar Cipher Experiment"
+                maxlength="100"
+            >
+
+            <div class="button-row">
+
+                <button
+                    type="button"
+                    class="primary-button"
+                    id="saveExperimentBtn"
+                >
+                    Save Experiment
+                </button>
+
+                <button
+                    type="button"
+                    class="secondary-button"
+                    id="loadExperimentsBtn"
+                >
+                    Load Experiments
+                </button>
+
+            </div>
+
+            <p id="experimentStatus" class="helper-text"></p>
+
+        </div>
+
+        <div id="savedExperiments"></div>
+
+    </section>
+
 
         <!-- FOOTER -->
         <footer class="site-footer">
