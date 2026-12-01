@@ -176,11 +176,6 @@ $challengeResult = mysqli_query($conn, $challengeQuery);
                     <span class="section-label">CHALLENGE OVERVIEW</span>
                     <h2>Challenge Management</h2>
                 </div>
-
-                <a href="../modules/challenges/challenges.php"
-                   class="admin-action-button">
-                    View Challenges →
-                </a>
             </div>
 
             <div class="admin-table-wrapper">

@@ -60,11 +60,6 @@ checkLogin();
                     Choose a laboratory and start exploring new ideas.
                 </p>
 
-                <a href="../modules/logiclab/logiclab.php"
-                   class="primary-button">
-                    Start Exploring
-                </a>
-
             </div>
 
             <div class="welcome-decoration">
