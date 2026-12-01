@@ -1,8 +1,14 @@
 
 <?php
+
 include "../config/database.php";
 
-session_start();
+// Start session only if one is not already active
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+$error = "";
 
 if (isset($_POST['login'])) {
 
@@ -10,73 +16,141 @@ if (isset($_POST['login'])) {
     $password = $_POST['password'] ?? '';
 
     // Find the user with this email
-    $stmt = mysqli_prepare($conn,
+    $stmt = mysqli_prepare(
+        $conn,
         "SELECT user_id, name, email, password_hash, role
          FROM users WHERE email = ?"
     );
 
-    mysqli_stmt_bind_param($stmt, "s", $email);
-    mysqli_stmt_execute($stmt);
+    if ($stmt) {
 
-    $result = mysqli_stmt_get_result($stmt);
+        mysqli_stmt_bind_param($stmt, "s", $email);
+        mysqli_stmt_execute($stmt);
 
-    if (mysqli_num_rows($result) == 1) {
+        $result = mysqli_stmt_get_result($stmt);
 
-        $user = mysqli_fetch_assoc($result);
+        if (mysqli_num_rows($result) == 1) {
 
-        // Verify the password
-        if (password_verify($password, $user['password_hash'])) {
-            session_regenerate_id(true);
+            $user = mysqli_fetch_assoc($result);
 
-            // Store user information in the session
-            $_SESSION['user_id'] = $user['user_id'];
-            $_SESSION['name'] = $user['name'];
-            $_SESSION['email'] = $user['email'];
-            $_SESSION['role'] = $user['role'];
+            // Verify the password
+            if (password_verify($password, $user['password_hash'])) {
 
-            header("Location: dashboard.php");
-            exit();
+                session_regenerate_id(true);
+
+                // Store user information in the session
+                $_SESSION['user_id'] = $user['user_id'];
+                $_SESSION['name'] = $user['name'];
+                $_SESSION['email'] = $user['email'];
+                $_SESSION['role'] = $user['role'];
+
+                header("Location: dashboard.php");
+                exit();
+
+            } else {
+                $error = "Incorrect email or password.";
+            }
 
         } else {
-            echo "Incorrect email or password.";
+            $error = "Incorrect email or password.";
         }
 
-    } else {
-        echo "Incorrect email or password.";
-    }
+        mysqli_stmt_close($stmt);
 
-    mysqli_stmt_close($stmt);
+    } else {
+        $error = "Something went wrong. Please try again.";
+    }
 }
+
 ?>
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>CoreX Login</title>
-    <link rel="stylesheet" href="../assets/css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CoreX | Login</title>
+
+    <link rel="stylesheet" href="../assets/css/style.css?v=2">
 </head>
+
 <body>
 
     <div class="auth-container">
 
-    <h1>Login to CoreX</h1>
+        <!-- CoreX Branding -->
+        <a href="../index.php" class="auth-brand">
+            CoreX
+        </a>
 
-    <form method="POST" action="">
+        <p class="auth-subtitle">
+            Explore. Experiment. Engineer.
+        </p>
 
-        <label>Email:</label>
-        <input type="email" name="email" required>
+        <h1>Welcome Back!</h1>
 
-        <br><br>
+        <p class="auth-description">
+            Log in to continue your learning journey.
+        </p>
 
-        <label>Password:</label>
-        <input type="password" name="password" required>
+        <!-- Error Message -->
+        <?php if (!empty($error)) { ?>
 
-        <br><br>
+            <div class="auth-error">
+                <?php echo htmlspecialchars($error); ?>
+            </div>
 
-        <button type="submit" name="login">Login</button>
+        <?php } ?>
 
-    </form>
-</div>
+        <!-- Login Form -->
+        <form method="POST" action="">
+
+            <div class="form-group">
+
+                <label for="email">Email Address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                    value="<?php echo htmlspecialchars($_POST['email'] ?? ''); ?>"
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="password">Password</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+            </div>
+
+            <button type="submit" name="login" class="primary-button">
+                Login to CoreX
+            </button>
+
+        </form>
+
+        <div class="auth-footer">
+
+            <p>Don't have an account?</p>
+
+            <a href="register.php">Create an Account</a>
+
+        </div>
+
+    </div>
 
 </body>
 </html>

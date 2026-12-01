@@ -1,7 +1,10 @@
 
 <?php
 
-session_start();
+// Start the session only if one has not already started
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
 // Checks if user is logged in
 function checkLogin() {
