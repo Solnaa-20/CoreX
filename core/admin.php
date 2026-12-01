@@ -8,102 +8,269 @@ include "../config/database.php";
 checkAdmin();
 
 // Retrieve all registered users
-$sql = "SELECT user_id, name, email, role, created_at FROM users";
+$sql = "SELECT user_id, name, email, role, created_at FROM users ORDER BY user_id DESC";
 $result = mysqli_query($conn, $sql);
 
-// Count number of registered users
+// Count registered users
 $countQuery = "SELECT COUNT(*) AS total_users FROM users";
 $countResult = mysqli_query($conn, $countQuery);
 $userCount = mysqli_fetch_assoc($countResult);
 
 // Retrieve all challenges
-$challengeQuery = "SELECT * FROM challenges";
+$challengeQuery = "SELECT * FROM challenges ORDER BY challenge_id DESC";
 $challengeResult = mysqli_query($conn, $challengeQuery);
 
 ?>
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>CoreX Admin Dashboard</title>
-    <link rel="stylesheet" href="../assets/css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CoreX | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="../assets/css/style.css?v=2">
 </head>
+
 <body>
+
     <div class="admin-container">
-    <h1>CoreX Admin Dashboard</h1>
 
-    <h2>Welcome, <?php echo htmlspecialchars($_SESSION['name']); ?>!</h2>
+        <!-- Navigation -->
+        <nav class="admin-nav">
 
-    <p>You are logged in as an administrator.</p>
+            <a href="../index.php" class="dashboard-logo">
+                Core<span>X</span>
+            </a>
 
-    <h3>Registered Users</h3>
-<p>
-    Total Registered Users:
-    <?php echo $userCount['total_users']; ?>
-</p>
+            <div class="admin-nav-links">
+                <a href="dashboard.php">Student Dashboard</a>
+                <a href="profile.php">My Profile</a>
+                <a href="logout.php" class="logout-link">Logout</a>
+            </div>
 
-    <table border="1" cellpadding="8">
-        <tr>
-            <th>User ID</th>
-            <th>Full Name</th>
-            <th>Email</th>
-            <th>Role</th>
-            <th>Date Registered</th>
-        </tr>
+        </nav>
 
-        <?php while ($user = mysqli_fetch_assoc($result)) { ?>
+        <!-- Welcome Banner -->
+        <section class="admin-welcome">
 
-            <tr>
-                <td><?php echo $user['user_id']; ?></td>
-                <td><?php echo htmlspecialchars($user['name']); ?></td>
-                <td><?php echo htmlspecialchars($user['email']); ?></td>
-                <td><?php echo htmlspecialchars($user['role']); ?></td>
-                <td><?php echo $user['created_at']; ?></td>
-            </tr>
+            <div>
+                <span class="section-label">COREX MANAGEMENT</span>
 
-        <?php } ?>
+                <h1>Admin Dashboard</h1>
 
-    </table>
+                <p>
+                    Welcome back,
+                    <?php echo htmlspecialchars($_SESSION['name']); ?>!
+                </p>
 
+                <p class="admin-welcome-description">
+                    Manage users and oversee learning challenges across CoreX.
+                </p>
+            </div>
 
-<h3>Challenge Management</h3>
-<p>
-    <a href="#">Manage Challenges</a>
-</p>
+            <div class="admin-welcome-logo">
+                CoreX
+            </div>
 
-<table border="1" cellpadding="8">
-    <tr>
-        <th>Challenge ID</th>
-        <th>Title</th>
-        <th>Lab Type</th>
-        <th>Difficulty</th>
-        <th>Points</th>
-        <th>Status</th>
-    </tr>
+        </section>
 
-    <?php while ($challenge = mysqli_fetch_assoc($challengeResult)) { ?>
+        <!-- Summary -->
+        <section class="admin-summary">
 
-        <tr>
-            <td><?php echo $challenge['challenge_id']; ?></td>
-            <td><?php echo htmlspecialchars($challenge['title']); ?></td>
-            <td><?php echo htmlspecialchars($challenge['lab_type']); ?></td>
-            <td><?php echo htmlspecialchars($challenge['difficulty']); ?></td>
-            <td><?php echo $challenge['points']; ?></td>
-            <td><?php echo $challenge['is_active'] ? 'Active' : 'Inactive'; ?></td>
-        </tr>
+            <div class="admin-stat-card">
+                <span class="admin-stat-icon">👥</span>
 
-    <?php } ?>
+                <div>
+                    <p>Total Registered Users</p>
 
-</table>
+                    <h2>
+                        <?php echo (int)$userCount['total_users']; ?>
+                    </h2>
+                </div>
+            </div>
 
+        </section>
 
-    <br>
+        <!-- Registered Users -->
+        <section class="admin-section">
 
-    <a href="dashboard.php">Back to Dashboard</a>
+            <div class="admin-section-heading">
+                <div>
+                    <span class="section-label">USER MANAGEMENT</span>
+                    <h2>Registered Users</h2>
+                </div>
+            </div>
 
-    <br><br>
+            <div class="admin-table-wrapper">
 
-    <a href="logout.php">Logout</a>
+                <table class="admin-table">
+
+                    <thead>
+                        <tr>
+                            <th>User ID</th>
+                            <th>Full Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Date Registered</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <?php if ($result && mysqli_num_rows($result) > 0) { ?>
+
+                            <?php while ($user = mysqli_fetch_assoc($result)) { ?>
+
+                                <tr>
+                                    <td>
+                                        <?php echo (int)$user['user_id']; ?>
+                                    </td>
+
+                                    <td>
+                                        <?php echo htmlspecialchars($user['name']); ?>
+                                    </td>
+
+                                    <td>
+                                        <?php echo htmlspecialchars($user['email']); ?>
+                                    </td>
+
+                                    <td>
+                                        <span class="role-badge">
+                                            <?php echo htmlspecialchars($user['role']); ?>
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <?php echo htmlspecialchars($user['created_at']); ?>
+                                    </td>
+                                </tr>
+
+                            <?php } ?>
+
+                        <?php } else { ?>
+
+                            <tr>
+                                <td colspan="5" class="empty-table">
+                                    No registered users found.
+                                </td>
+                            </tr>
+
+                        <?php } ?>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Challenge Management -->
+        <section class="admin-section">
+
+            <div class="admin-section-heading">
+                <div>
+                    <span class="section-label">CHALLENGE OVERVIEW</span>
+                    <h2>Challenge Management</h2>
+                </div>
+
+                <a href="../modules/challenges/challenges.php"
+                   class="admin-action-button">
+                    View Challenges →
+                </a>
+            </div>
+
+            <div class="admin-table-wrapper">
+
+                <table class="admin-table">
+
+                    <thead>
+                        <tr>
+                            <th>Challenge ID</th>
+                            <th>Title</th>
+                            <th>Lab Type</th>
+                            <th>Difficulty</th>
+                            <th>Points</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <?php if ($challengeResult && mysqli_num_rows($challengeResult) > 0) { ?>
+
+                            <?php while ($challenge = mysqli_fetch_assoc($challengeResult)) { ?>
+
+                                <tr>
+                                    <td>
+                                        <?php echo (int)$challenge['challenge_id']; ?>
+                                    </td>
+
+                                    <td>
+                                        <?php echo htmlspecialchars($challenge['title']); ?>
+                                    </td>
+
+                                    <td>
+                                        <?php echo htmlspecialchars($challenge['lab_type']); ?>
+                                    </td>
+
+                                    <td>
+                                        <?php echo htmlspecialchars($challenge['difficulty']); ?>
+                                    </td>
+
+                                    <td>
+                                        <?php echo (int)$challenge['points']; ?>
+                                    </td>
+
+                                    <td>
+                                        <?php if ($challenge['is_active']) { ?>
+
+                                            <span class="status-badge active">
+                                                Active
+                                            </span>
+
+                                        <?php } else { ?>
+
+                                            <span class="status-badge inactive">
+                                                Inactive
+                                            </span>
+
+                                        <?php } ?>
+                                    </td>
+                                </tr>
+
+                            <?php } ?>
+
+                        <?php } else { ?>
+
+                            <tr>
+                                <td colspan="6" class="empty-table">
+                                    No challenges found.
+                                </td>
+                            </tr>
+
+                        <?php } ?>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+
+            <p>CoreX – Interactive Technology Workshop</p>
+
+            <span>Explore. Experiment. Engineer.</span>
+
+        </footer>
+
     </div>
 
 </body>
