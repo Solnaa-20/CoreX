@@ -1,0 +1,1171 @@
+/* =========================================
+   COREX OFFICIAL COLOUR PALETTE
+========================================= */
+
+:root {
+    --bg-main: #080D1B;
+    --bg-panel: #111A2E;
+    --bg-card: #192641;
+    --bg-result: #0C1426;
+    --bg-input: #080F20;
+
+    --cyan: #00D4FF;
+    --purple: #A855F7;
+    --green: #39FF88;
+    --amber: #FFBD59;
+
+    --text-main: #F1F5FF;
+    --text-muted: #94A3B8;
+
+    --border: #263653;
+    --shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+}
+
+/* =========================================
+   GENERAL PAGE STYLING
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.6;
+    padding: 30px;
+}
+
+h1 {
+    color: var(--text-main);
+    margin-bottom: 15px;
+}
+
+h2,
+h3 {
+    color: var(--cyan);
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+a {
+    color: var(--cyan);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--purple);
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+button {
+    background: linear-gradient(135deg, var(--cyan), var(--purple));
+    color: #080D1B;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    opacity: 0.85;
+    transform: translateY(-2px);
+}
+
+.primary-button {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--cyan), var(--purple));
+    color: #080D1B;
+    padding: 12px 23px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.primary-button:hover {
+    color: #080D1B;
+    transform: translateY(-2px);
+    text-decoration: none;
+}
+
+.secondary-button {
+    background: transparent;
+    border: 1px solid var(--cyan);
+    color: var(--cyan);
+}
+
+/* =========================================
+   FORM FIELDS
+========================================= */
+
+input {
+    padding: 11px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background-color: var(--bg-input);
+    color: var(--text-main);
+    width: 100%;
+    margin-top: 6px;
+    margin-bottom: 15px;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--cyan);
+}
+
+/* =========================================
+   TABLES
+========================================= */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--bg-panel);
+    color: var(--text-main);
+    margin-top: 15px;
+}
+
+th,
+td {
+    padding: 12px;
+    border: 1px solid var(--border);
+    text-align: left;
+}
+
+th {
+    background-color: var(--bg-card);
+    color: var(--cyan);
+}
+
+/* =========================================
+   AUTHENTICATION PAGES
+========================================= */
+
+.auth-container {
+    max-width: 420px;
+    margin: 60px auto;
+    padding: 35px;
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+}
+
+.auth-container h1 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.auth-container button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* =========================================
+   DASHBOARD LAYOUT
+========================================= */
+
+.dashboard-container {
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+/* Top navigation */
+
+.dashboard-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 30px;
+}
+
+.dashboard-logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--text-main);
+    letter-spacing: 1px;
+}
+
+.dashboard-logo span {
+    color: var(--cyan);
+}
+
+.dashboard-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.dashboard-nav-links a {
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.dashboard-nav-links a:hover {
+    color: var(--cyan);
+}
+
+.dashboard-nav-links .logout-link {
+    color: var(--purple);
+}
+
+/* Welcome banner */
+
+.welcome-card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    background: linear-gradient(115deg, #111A2E 45%, #192641 100%);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--cyan);
+    color: var(--text-main);
+    padding: 38px;
+    border-radius: 15px;
+    margin-bottom: 42px;
+    box-shadow: var(--shadow);
+}
+
+.welcome-content {
+    position: relative;
+    z-index: 1;
+}
+
+.welcome-label,
+.section-label {
+    color: var(--cyan);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.welcome-card h1 {
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+.welcome-card p {
+    color: var(--text-muted);
+    margin-bottom: 22px;
+}
+
+.welcome-decoration {
+    text-align: center;
+    color: var(--purple);
+    padding: 20px;
+    opacity: 0.8;
+}
+
+.welcome-decoration span {
+    font-size: 34px;
+    font-weight: bold;
+    letter-spacing: 5px;
+}
+
+.decoration-line {
+    width: 100px;
+    height: 3px;
+    margin: 10px auto;
+    background: linear-gradient(90deg, var(--cyan), var(--purple));
+    border-radius: 5px;
+}
+
+.welcome-decoration p {
+    margin: 0;
+    font-size: 13px;
+}
+
+/* Learning modules heading */
+
+.modules-section {
+    margin-bottom: 40px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    font-size: 23px;
+    margin-top: 5px;
+}
+
+.section-heading p {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+/* Module cards */
+
+.modules-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.dashboard-card {
+    background-color: var(--bg-panel);
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.module-card {
+    display: block;
+    color: var(--text-main);
+    text-decoration: none;
+    min-height: 195px;
+    transition: 0.25s ease;
+}
+
+.module-card:hover {
+    color: var(--text-main);
+    background-color: var(--bg-card);
+    border-color: var(--cyan);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0, 212, 255, 0.08);
+    text-decoration: none;
+}
+
+.module-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.module-card h3 {
+    color: var(--cyan);
+    font-size: 19px;
+    margin: 0 0 8px;
+}
+
+.module-card p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.module-link {
+    color: var(--cyan);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* Subtle module accents */
+
+.cipher-card {
+    border-top: 2px solid var(--purple);
+}
+
+.algo-card {
+    border-top: 2px solid var(--green);
+}
+
+.challenge-card {
+    border-top: 2px solid var(--amber);
+}
+
+/* Footer */
+
+.dashboard-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 20px 5px;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.dashboard-footer span {
+    color: var(--cyan);
+}
+
+/* =========================================
+   PROFILE PAGE
+========================================= */
+
+.profile-container {
+    max-width: 650px;
+    margin: 40px auto;
+}
+
+.profile-card {
+    background-color: var(--bg-panel);
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+}
+
+.profile-card h1 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.profile-card p {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-muted);
+}
+
+.profile-links {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* =========================================
+   ADMIN DASHBOARD
+========================================= */
+
+.admin-container {
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+.admin-container h1 {
+    margin-bottom: 10px;
+}
+
+.admin-container h2 {
+    margin-bottom: 20px;
+}
+
+.admin-container h3 {
+    margin-top: 30px;
+}
+
+.admin-container table {
+    margin-bottom: 25px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.admin-container p {
+    margin: 10px 0;
+}
+
+.admin-container a {
+    font-weight: bold;
+}
+
+/* =========================================
+   HOMEPAGE
+========================================= */
+
+.home-container {
+    max-width: 750px;
+    margin: 100px auto;
+    text-align: center;
+}
+
+.home-card {
+    background-color: var(--bg-panel);
+    padding: 45px 35px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+.home-card h1 {
+    font-size: 32px;
+}
+
+.home-card p {
+    margin: 20px 0 30px;
+    color: var(--text-muted);
+}
+
+.home-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.home-links a {
+    background: linear-gradient(135deg, var(--cyan), var(--purple));
+    color: #080D1B;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.home-links a:hover {
+    opacity: 0.85;
+    text-decoration: none;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 18px;
+    }
+
+    .dashboard-nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .dashboard-nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .welcome-card {
+        padding: 25px;
+    }
+
+    .welcome-decoration {
+        display: none;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .modules-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-footer {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .welcome-card h1 {
+        font-size: 23px;
+    }
+
+    .dashboard-nav-links {
+        gap: 12px;
+    }
+
+    .dashboard-nav-links a {
+        font-size: 12px;
+    }
+
+    .dashboard-card {
+        padding: 20px;
+    }
+
+    .home-container {
+        margin: 40px auto;
+    }
+}
+
+/* =========================================
+   COREX LOGIN AND REGISTRATION DESIGN
+========================================= */
+
+.auth-container {
+    max-width: 450px;
+    margin: 65px auto;
+    padding: 40px;
+    background: linear-gradient(145deg, #111A2E, #192641);
+    border: 1px solid #263653;
+    border-radius: 18px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+}
+
+.auth-brand {
+    display: block;
+    text-align: center;
+    font-size: 34px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #F1F5FF;
+    margin-bottom: 5px;
+}
+
+.auth-brand:hover {
+    color: #00D4FF;
+}
+
+.auth-subtitle {
+    text-align: center;
+    color: #00D4FF;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 30px;
+}
+
+.auth-container h1 {
+    text-align: center;
+    color: #F1F5FF;
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.auth-description {
+    text-align: center;
+    color: #94A3B8;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    color: #F1F5FF;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px;
+    background: #080F20;
+    color: #F1F5FF;
+    border: 1px solid #263653;
+    border-radius: 8px;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: #00D4FF;
+    box-shadow: 0 0 8px rgba(0, 212, 255, 0.15);
+}
+
+.auth-container button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.auth-error {
+    background: rgba(255, 80, 80, 0.1);
+    border: 1px solid #ff5c70;
+    color: #ff8795;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    text-align: center;
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #263653;
+}
+
+.auth-footer p {
+    color: #94A3B8;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.auth-footer a {
+    color: #00D4FF;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.auth-footer a:hover {
+    color: #A855F7;
+}
+
+/* Registration success and error messages */
+
+.auth-message {
+    padding: 13px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    text-align: center;
+}
+
+.auth-message.success {
+    background: rgba(57, 255, 136, 0.1);
+    border: 1px solid #39FF88;
+    color: #39FF88;
+}
+
+.auth-message.error {
+    background: rgba(255, 80, 80, 0.1);
+    border: 1px solid #ff5c70;
+    color: #ff8795;
+}
+
+/* =========================================
+   COREX HOMEPAGE REDESIGN
+========================================= */
+
+.home-container {
+    max-width: 900px;
+    min-height: 85vh;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.home-card {
+    width: 100%;
+    padding: 65px 50px;
+    background: linear-gradient(145deg, #111A2E, #192641);
+    border: 1px solid #263653;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+    position: relative;
+    overflow: hidden;
+}
+
+.home-logo {
+    font-size: 48px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: #F1F5FF;
+    margin-bottom: 12px;
+}
+
+.home-logo span {
+    color: #00D4FF;
+}
+
+.home-label {
+    display: inline-block;
+    color: #A855F7;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.home-card h1 {
+    color: #F1F5FF;
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.home-card h2 {
+    color: #00D4FF;
+    font-size: 23px;
+    margin: 0 0 22px;
+}
+
+.home-card p {
+    color: #94A3B8;
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 12px 0;
+}
+
+.home-card .home-tagline {
+    color: #F1F5FF;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-top: 22px;
+}
+
+.home-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.home-links a {
+    display: inline-block;
+    padding: 14px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.25s ease;
+}
+
+.home-links .home-register {
+    background: linear-gradient(135deg, #00D4FF, #A855F7);
+    color: #080D1B;
+}
+
+.home-links .home-login {
+    background: transparent;
+    color: #00D4FF;
+    border: 1px solid #00D4FF;
+}
+
+.home-links a:hover {
+    transform: translateY(-3px);
+    opacity: 0.9;
+    text-decoration: none;
+}
+
+.home-footer {
+    color: #64748B;
+    font-size: 12px;
+    margin-top: 45px;
+    padding-top: 20px;
+    border-top: 1px solid #263653;
+}
+
+@media (max-width: 600px) {
+
+    .home-card {
+        padding: 40px 22px;
+    }
+
+    .home-card h1 {
+        font-size: 27px;
+    }
+
+    .home-card h2 {
+        font-size: 19px;
+    }
+
+    .home-logo {
+        font-size: 40px;
+    }
+
+    .home-links {
+        flex-direction: column;
+    }
+
+    .home-links a {
+        width: 100%;
+    }
+}
+
+/* =========================================
+   COREX ADMIN DASHBOARD REDESIGN
+========================================= */
+
+.admin-container {
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+/* Admin Navigation */
+
+.admin-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    background: #111A2E;
+    border: 1px solid #263653;
+    border-radius: 12px;
+    margin-bottom: 30px;
+}
+
+.admin-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.admin-nav-links a {
+    color: #94A3B8;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.admin-nav-links a:hover {
+    color: #00D4FF;
+}
+
+.admin-nav-links .logout-link {
+    color: #A855F7;
+}
+
+/* Admin Welcome Banner */
+
+.admin-welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 35px;
+    margin-bottom: 30px;
+    background: linear-gradient(115deg, #111A2E, #192641);
+    border: 1px solid #263653;
+    border-left: 4px solid #A855F7;
+    border-radius: 15px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+}
+
+.admin-welcome h1 {
+    font-size: 29px;
+    margin: 12px 0;
+}
+
+.admin-welcome p {
+    color: #94A3B8;
+}
+
+.admin-welcome-description {
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.admin-welcome-logo {
+    color: #A855F7;
+    font-size: 36px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* Summary Card */
+
+.admin-summary {
+    margin-bottom: 35px;
+}
+
+.admin-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    max-width: 350px;
+    padding: 23px;
+    background: #111A2E;
+    border: 1px solid #263653;
+    border-radius: 12px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+}
+
+.admin-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    background: #192641;
+    border-radius: 10px;
+    font-size: 25px;
+}
+
+.admin-stat-card p {
+    color: #94A3B8;
+    font-size: 13px;
+}
+
+.admin-stat-card h2 {
+    color: #00D4FF;
+    font-size: 28px;
+    margin: 2px 0 0;
+}
+
+/* Admin Sections */
+
+.admin-section {
+    margin-bottom: 40px;
+}
+
+.admin-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.admin-section-heading h2 {
+    color: #F1F5FF;
+    font-size: 22px;
+    margin-top: 6px;
+}
+
+/* Table Wrapper */
+
+.admin-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background: #111A2E;
+    border: 1px solid #263653;
+    border-radius: 12px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+}
+
+/* Admin Tables */
+
+.admin-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    margin: 0;
+    background: transparent;
+}
+
+.admin-table th {
+    background: #192641;
+    color: #00D4FF;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    padding: 16px;
+    border: none;
+    border-bottom: 1px solid #263653;
+}
+
+.admin-table td {
+    color: #CBD5E1;
+    padding: 15px 16px;
+    border: none;
+    border-bottom: 1px solid #263653;
+    font-size: 13px;
+}
+
+.admin-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.admin-table tbody tr:hover {
+    background: #192641;
+}
+
+/* Role Badge */
+
+.role-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    background: rgba(168, 85, 247, 0.12);
+    color: #C084FC;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
+/* Challenge Status */
+
+.status-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.status-badge.active {
+    background: rgba(57, 255, 136, 0.1);
+    color: #39FF88;
+}
+
+.status-badge.inactive {
+    background: rgba(255, 189, 89, 0.1);
+    color: #FFBD59;
+}
+
+/* Action Button */
+
+.admin-action-button {
+    display: inline-block;
+    padding: 10px 16px;
+    background: linear-gradient(135deg, #00D4FF, #A855F7);
+    color: #080D1B;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.admin-action-button:hover {
+    color: #080D1B;
+    opacity: 0.85;
+}
+
+/* Empty Table Message */
+
+.empty-table {
+    text-align: center !important;
+    color: #94A3B8 !important;
+    padding: 25px !important;
+}
+
+/* Responsive Admin Dashboard */
+
+@media (max-width: 768px) {
+
+    .admin-nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .admin-nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .admin-welcome {
+        padding: 25px;
+    }
+
+    .admin-welcome-logo {
+        display: none;
+    }
+
+    .admin-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .admin-welcome {
+        padding: 20px;
+    }
+
+    .admin-welcome h1 {
+        font-size: 23px;
+    }
+
+    .admin-nav-links {
+        gap: 12px;
+    }
+
+    .admin-nav-links a {
+        font-size: 12px;
+    }
+}
