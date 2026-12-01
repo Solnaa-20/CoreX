@@ -99,12 +99,12 @@ if (!$result) {
                             </span>
                         </div>
 
-                        <a
-                            class="start-button"
-                            href="challenge_api.php?id=<?php echo (int)$challenge['challenge_id']; ?>"
-                        >
-                            View Challenge
-                        </a>
+                     <a
+                        class="start-button"
+                        href="challenge.php?id=<?php echo (int)$challenge['challenge_id']; ?>"
+                    >
+                        View Challenge
+                    </a>
 
                     </article>
 
@@ -123,6 +123,10 @@ if (!$result) {
     </main>
 
     <script src="challenge.js"></script>
+    <div class="navigation-links">
+    <a href="leaderboard.php">View Leaderboard</a>
+    <a href="achievements.php">My Achievements</a>
+</div>
 
 </body>
 </html>

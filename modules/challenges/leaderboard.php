@@ -111,6 +111,10 @@ if (!$result) {
             <?php endif; ?>
 
         </section>
+        <div class="navigation-links">
+            <a href="challenges.php">Back to Challenges</a>
+            <a href="achievements.php">My Achievements</a>
+        </div>
 
     </main>
 
