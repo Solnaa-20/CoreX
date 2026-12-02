@@ -1,0 +1,487 @@
+/* LogicLab styles - CoreX design system.
+   Everything is scoped under .ll so it cannot break other modules.
+   Palette tokens below are the shared CoreX colours: do not change the values. */
+.ll {
+  /* backgrounds */
+  --cx-bg: #080D1B;
+  /* main page background */
+  --cx-panel: #111A2E;
+  /* main panels */
+  --cx-card: #192641;
+  /* lighter panels / cards */
+  --cx-result: #0C1426;
+  /* dark result cards */
+  --cx-input: #080F20;
+  /* input backgrounds */
+  /* accents */
+  --cx-cyan: #00D4FF;
+  --cx-purple: #A855F7;
+  --cx-green: #39FF88;
+  --cx-amber: #FFBD59;
+  /* text */
+  --cx-text: #F1F5FF;
+  --cx-muted: #94A3B8;
+  /* borders and effects */
+  --cx-border: #263653;
+  --cx-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+  --cx-radius: 14px;
+  --cx-radius-sm: 10px;
+
+  min-height: 100vh;
+  margin: 0;
+  background: var(--cx-bg);
+  color: var(--cx-text);
+  color-scheme: dark;
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.ll *,
+.ll *::before,
+.ll *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- header bar ---------- */
+.ll .ll-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px 20px;
+  padding: 14px 24px;
+  background: linear-gradient(90deg, var(--cx-cyan), var(--cx-purple)) top / 100% 3px no-repeat, var(--cx-panel);
+  border-bottom: 1px solid var(--cx-border);
+  box-shadow: var(--cx-shadow);
+}
+
+.ll h1 {
+  margin: 0;
+  font-size: 1.45rem;
+  color: var(--cx-cyan);
+}
+
+.ll h2 {
+  margin: 20px 0 8px;
+  font-size: 1rem;
+  color: var(--cx-cyan);
+}
+
+.ll .ll-palette h2:first-child,
+.ll .ll-side h2:first-child {
+  margin-top: 0;
+}
+
+.ll .ll-title {
+  display: grid;
+  gap: 4px;
+  font-size: .85rem;
+  color: var(--cx-muted);
+}
+
+.ll .ll-title input {
+  width: 260px;
+  max-width: 100%;
+}
+
+.ll .ll-actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+
+/* ---------- form controls ---------- */
+.ll input[type=text] {
+  padding: 8px 12px;
+  font: inherit;
+  color: var(--cx-text);
+  background: var(--cx-input);
+  border: 1px solid var(--cx-border);
+  border-radius: var(--cx-radius-sm);
+}
+
+.ll input[type=text]::placeholder {
+  color: var(--cx-muted);
+}
+
+.ll input[type=text]:focus {
+  border-color: var(--cx-cyan);
+}
+
+/* secondary button (default): transparent, cyan border and text */
+.ll button {
+  font: inherit;
+  font-weight: 600;
+  padding: 8px 14px;
+  cursor: pointer;
+  color: var(--cx-cyan);
+  background: transparent;
+  border: 1px solid var(--cx-cyan);
+  border-radius: var(--cx-radius-sm);
+}
+
+.ll button:hover {
+  background: rgba(0, 212, 255, 0.12);
+}
+
+/* primary button: cyan to purple gradient */
+.ll button.primary {
+  color: var(--cx-bg);
+  border-color: transparent;
+  background: linear-gradient(90deg, var(--cx-cyan), var(--cx-purple));
+}
+
+.ll button.primary:hover {
+  filter: brightness(1.1);
+  background: linear-gradient(90deg, var(--cx-cyan), var(--cx-purple));
+}
+
+/* destructive action uses amber (warning colour) */
+.ll button.danger {
+  width: 100%;
+  margin-top: 12px;
+  color: var(--cx-amber);
+  border-color: var(--cx-amber);
+}
+
+.ll button.danger:hover {
+  background: rgba(255, 189, 89, 0.12);
+}
+
+.ll button:focus-visible,
+.ll input:focus-visible {
+  outline: 3px solid var(--cx-cyan);
+  outline-offset: 2px;
+}
+
+/* ---------- page layout and panels ---------- */
+.ll .ll-main {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr) 290px;
+  gap: 18px;
+  padding: 18px 24px;
+  align-items: start;
+}
+
+.ll .ll-palette,
+.ll .ll-side {
+  padding: 16px;
+  background: var(--cx-panel);
+  border: 1px solid var(--cx-border);
+  border-radius: var(--cx-radius);
+  box-shadow: var(--cx-shadow);
+}
+
+.ll .pal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.ll .pal-grid button {
+  padding: 8px 6px;
+  font-size: .85rem;
+}
+
+.ll .hint {
+  margin: 14px 0 0;
+  font-size: .82rem;
+  color: var(--cx-muted);
+  max-width: 34ch;
+}
+
+/* ---------- circuit workspace ---------- */
+.ll .ll-board {
+  background: var(--cx-result);
+  border: 1px solid var(--cx-border);
+  border-radius: var(--cx-radius);
+  box-shadow: var(--cx-shadow);
+  overflow: hidden;
+}
+
+.ll #workspace {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+  user-select: none;
+}
+
+.ll .dot {
+  fill: var(--cx-border);
+}
+
+.ll .wire {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.ll .wire.hi {
+  stroke: var(--cx-green);
+  filter: drop-shadow(0 0 4px rgba(57, 255, 136, 0.55));
+}
+
+.ll .wire.lo {
+  stroke: var(--cx-muted);
+}
+
+.ll .wire.nil {
+  stroke: var(--cx-amber);
+  stroke-dasharray: 6 5;
+}
+
+.ll .wire-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 14;
+  cursor: pointer;
+}
+
+.ll .node {
+  cursor: grab;
+}
+
+.ll .node .body {
+  fill: var(--cx-card);
+  stroke: var(--cx-cyan);
+  stroke-width: 2;
+}
+
+.ll .node .body.on {
+  fill: var(--cx-green);
+  stroke: var(--cx-green);
+}
+
+.ll .node .body.off {
+  fill: var(--cx-input);
+  stroke: var(--cx-muted);
+}
+
+.ll .node.sel .body {
+  stroke: var(--cx-purple);
+  stroke-width: 4;
+}
+
+.ll .node .label {
+  font-size: 14px;
+  font-weight: 700;
+  fill: var(--cx-text);
+  pointer-events: none;
+}
+
+.ll .node .body.on+.label {
+  fill: var(--cx-bg);
+}
+
+.ll .port {
+  fill: var(--cx-input);
+  stroke: var(--cx-cyan);
+  stroke-width: 2;
+  cursor: crosshair;
+}
+
+.ll .port:hover {
+  fill: var(--cx-cyan);
+}
+
+.ll .port.armed {
+  fill: var(--cx-purple);
+  stroke: var(--cx-purple);
+}
+
+/* ---------- status, messages, truth table ---------- */
+.ll #status {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--cx-text);
+}
+
+.ll #status li.err {
+  color: var(--cx-amber);
+}
+
+.ll #status li.ok {
+  color: var(--cx-green);
+  list-style: none;
+  margin-left: -18px;
+}
+
+.ll .msg {
+  min-height: 1.4em;
+  margin: 8px 0 0;
+  font-size: .88rem;
+  color: var(--cx-muted);
+}
+
+.ll .table-wrap {
+  margin-top: 10px;
+  overflow-x: auto;
+  font-size: .88rem;
+  color: var(--cx-muted);
+}
+
+.ll table {
+  border-collapse: collapse;
+  width: 100%;
+  background: var(--cx-result);
+  color: var(--cx-text);
+}
+
+.ll th,
+.ll td {
+  border: 1px solid var(--cx-border);
+  padding: 6px 12px;
+  text-align: center;
+}
+
+.ll th {
+  background: var(--cx-card);
+  color: var(--cx-cyan);
+}
+
+.ll td.one {
+  color: var(--cx-green);
+  font-weight: 700;
+}
+
+/* ---------- saved circuits ---------- */
+.ll .saved {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  color: var(--cx-muted);
+}
+
+.ll .saved li {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 8px 10px;
+  background: var(--cx-card);
+  border: 1px solid var(--cx-border);
+  border-radius: var(--cx-radius-sm);
+}
+
+.ll .saved .name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--cx-text);
+}
+
+.ll .saved button {
+  padding: 3px 9px;
+  font-size: .8rem;
+}
+
+.ll .saved button:last-child {
+  color: var(--cx-amber);
+  border-color: var(--cx-amber);
+}
+
+/* ---------- symbol view (textbook gate shapes) ---------- */
+.ll .mode {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.ll .mode button[aria-pressed="true"] {
+  background: var(--cx-cyan);
+  color: var(--cx-bg);
+}
+
+.ll .node .lead {
+  fill: none;
+  stroke: var(--cx-cyan);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.ll .node.sel .lead {
+  stroke: var(--cx-purple);
+}
+
+.ll .node .body.arc {
+  fill: none;
+}
+
+.ll .node .cross {
+  stroke: var(--cx-muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.ll .node .body.on~.cross {
+  stroke: var(--cx-bg);
+}
+
+.ll .node .caption {
+  font-size: 11px;
+  fill: var(--cx-muted);
+  pointer-events: none;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1100px) {
+
+  /* tablet */
+  .ll .ll-main {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+
+  .ll .pal-grid {
+    grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  }
+
+  .ll .hint {
+    max-width: none;
+  }
+}
+
+@media (max-width: 600px) {
+
+  /* mobile */
+  .ll .ll-bar {
+    padding: 14px 16px;
+  }
+
+  .ll .ll-title,
+  .ll .ll-title input {
+    width: 100%;
+  }
+
+  .ll .ll-actions {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .ll .ll-actions button {
+    flex: 1;
+  }
+
+  .ll .ll-board {
+    overflow-x: auto;
+  }
+
+  /* keep the circuit readable: scroll instead of shrinking */
+  .ll #workspace {
+    min-width: 640px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  .ll button,
+  .ll .wire,
+  .ll .node .body,
+  .ll .port {
+    transition: background-color .15s, border-color .15s, stroke .15s, fill .15s, filter .15s;
+  }
+}
