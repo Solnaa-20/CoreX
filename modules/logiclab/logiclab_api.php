@@ -6,20 +6,22 @@
 //   POST {action:"delete", experiment_id}
 // Every response: {success, message, data}.
 //
-// INTEGRATION (Member 5): config/database.php should set $pdo (a PDO). config/auth.php should
-// put the logged-in user's id in $_SESSION['user_id']. Adjust the two lines below if your helpers differ.
-// DEV MODE: with no $pdo, circuits are saved to logiclab_dev_store.json (add it to .gitignore).
+// INTEGRATION: config/database.php creates the mysqli connection $conn, and config/auth.php starts the
+// session and keeps the logged-in user's id in $_SESSION['user_id']. Both are loaded below.
+// DEV MODE: if config/database.php is missing, circuits are saved to logiclab_dev_store.json instead
+// (this file is for local testing only and is listed in .gitignore).
 
 session_start();
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 
-$pdo = null;
+$conn = null;
 $dbFile = __DIR__ . '/../../config/database.php';
 $authFile = __DIR__ . '/../../config/auth.php';
 if (is_file($dbFile)) { require_once $dbFile; }
 if (is_file($authFile)) { require_once $authFile; }
-$devMode = !($pdo instanceof PDO);
+$devMode = !($conn instanceof mysqli);
+if (!$devMode) { $conn->set_charset('utf8mb4'); }
 
 const LAB_TYPE = 'logic';
 const GATE_TYPES = ['INPUT', 'OUTPUT', 'AND', 'OR', 'NOT', 'NAND', 'NOR', 'XOR'];
@@ -75,25 +77,34 @@ function dev_read(): array { return is_file(dev_file()) ? (json_decode(file_get_
 function dev_write(array $rows): void { file_put_contents(dev_file(), json_encode(array_values($rows)), LOCK_EX); }
 
 function store_list(int $uid): array {
-    global $pdo, $devMode;
+    global $conn, $devMode;
     if ($devMode) {
         $rows = array_filter(dev_read(), fn($r) => $r['user_id'] === $uid);
         return array_map(fn($r) => ['experiment_id' => $r['experiment_id'], 'title' => $r['title'], 'updated_at' => $r['updated_at']], array_values($rows));
     }
-    $st = $pdo->prepare('SELECT experiment_id, title, updated_at FROM experiments WHERE user_id = ? AND lab_type = ? ORDER BY updated_at DESC');
-    $st->execute([$uid, LAB_TYPE]);
-    return $st->fetchAll(PDO::FETCH_ASSOC);
+    $lab = LAB_TYPE;
+    $st = $conn->prepare('SELECT experiment_id, title, updated_at FROM experiments WHERE user_id = ? AND lab_type = ? ORDER BY updated_at DESC');
+    $st->bind_param('is', $uid, $lab);
+    $st->execute();
+    $rows = $st->get_result()->fetch_all(MYSQLI_ASSOC);
+    $st->close();
+    foreach ($rows as &$r) { $r['experiment_id'] = (int)$r['experiment_id']; }
+    unset($r);
+    return $rows;
 }
 
 function store_get(int $uid, int $id): ?array {
-    global $pdo, $devMode;
+    global $conn, $devMode;
     if ($devMode) {
         foreach (dev_read() as $r) { if ($r['experiment_id'] === $id && $r['user_id'] === $uid) return $r; }
         return null;
     }
-    $st = $pdo->prepare('SELECT experiment_id, title, experiment_data FROM experiments WHERE experiment_id = ? AND user_id = ? AND lab_type = ?');
-    $st->execute([$id, $uid, LAB_TYPE]);
-    $r = $st->fetch(PDO::FETCH_ASSOC);
+    $lab = LAB_TYPE;
+    $st = $conn->prepare('SELECT experiment_id, title, experiment_data FROM experiments WHERE experiment_id = ? AND user_id = ? AND lab_type = ?');
+    $st->bind_param('iis', $id, $uid, $lab);
+    $st->execute();
+    $r = $st->get_result()->fetch_assoc();
+    $st->close();
     if (!$r) return null;
     $r['experiment_id'] = (int)$r['experiment_id'];
     $r['experiment_data'] = json_decode($r['experiment_data'], true);
@@ -101,7 +112,7 @@ function store_get(int $uid, int $id): ?array {
 }
 
 function store_save(int $uid, ?int $id, string $title, array $data): ?int {
-    global $pdo, $devMode;
+    global $conn, $devMode;
     $now = date('Y-m-d H:i:s');
     if ($devMode) {
         $rows = dev_read();
@@ -119,27 +130,37 @@ function store_save(int $uid, ?int $id, string $title, array $data): ?int {
         dev_write($rows); return $newId;
     }
     $json = json_encode($data);
+    $lab = LAB_TYPE;
     if ($id !== null) {
         if (!store_get($uid, $id)) return null;       // must exist and belong to this user
-        $st = $pdo->prepare('UPDATE experiments SET title = ?, experiment_data = ?, updated_at = NOW() WHERE experiment_id = ? AND user_id = ? AND lab_type = ?');
-        $st->execute([$title, $json, $id, $uid, LAB_TYPE]);
+        $st = $conn->prepare('UPDATE experiments SET title = ?, experiment_data = ?, updated_at = NOW() WHERE experiment_id = ? AND user_id = ? AND lab_type = ?');
+        $st->bind_param('ssiis', $title, $json, $id, $uid, $lab);
+        $st->execute();
+        $st->close();
         return $id;
     }
-    $st = $pdo->prepare('INSERT INTO experiments (user_id, lab_type, title, experiment_data, created_at, updated_at) VALUES (?, ?, ?, ?, NOW(), NOW())');
-    $st->execute([$uid, LAB_TYPE, $title, $json]);
-    return (int)$pdo->lastInsertId();
+    $st = $conn->prepare('INSERT INTO experiments (user_id, lab_type, title, experiment_data, created_at, updated_at) VALUES (?, ?, ?, ?, NOW(), NOW())');
+    $st->bind_param('isss', $uid, $lab, $title, $json);
+    $st->execute();
+    $newId = (int)$conn->insert_id;
+    $st->close();
+    return $newId;
 }
 
 function store_delete(int $uid, int $id): bool {
-    global $pdo, $devMode;
+    global $conn, $devMode;
     if ($devMode) {
         $rows = dev_read(); $keep = array_filter($rows, fn($r) => !($r['experiment_id'] === $id && $r['user_id'] === $uid));
         if (count($keep) === count($rows)) return false;
         dev_write($keep); return true;
     }
-    $st = $pdo->prepare('DELETE FROM experiments WHERE experiment_id = ? AND user_id = ? AND lab_type = ?');
-    $st->execute([$id, $uid, LAB_TYPE]);
-    return $st->rowCount() > 0;
+    $lab = LAB_TYPE;
+    $st = $conn->prepare('DELETE FROM experiments WHERE experiment_id = ? AND user_id = ? AND lab_type = ?');
+    $st->bind_param('iis', $id, $uid, $lab);
+    $st->execute();
+    $deleted = $st->affected_rows > 0;
+    $st->close();
+    return $deleted;
 }
 
 /* ---------- routing ---------- */
