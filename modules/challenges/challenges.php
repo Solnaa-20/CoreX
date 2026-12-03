@@ -22,6 +22,8 @@ $result = $conn->query($sql);
 if (!$result) {
     die("Unable to load challenges. Please try again later.");
 }
+
+
 ?>
 
 <!DOCTYPE html>
@@ -53,7 +55,8 @@ if (!$result) {
                 <option value="all">All Labs</option>
                 <option value="logic">LogicLab</option>
                 <option value="cipher">CipherLab</option>
-                <option value="algorithm">AlgoLab</option>
+                <option value="algolab">AlgoLab</option>
+                <option value="algorithm">Older AlgoLab Samples</option>
             </select>
 
             <select id="difficultyFilter">
@@ -77,7 +80,18 @@ if (!$result) {
                     >
 
                         <span class="lab-label">
-                            <?php echo htmlspecialchars($challenge['lab_type']); ?>
+                            <?php
+                            $lab_names = [
+                                'logic' => 'LogicLab',
+                                'cipher' => 'CipherLab',
+                                'algolab' => 'AlgoLab',
+                                'algorithm' => 'AlgoLab'
+                            ];
+
+                            echo htmlspecialchars(
+                                $lab_names[$challenge['lab_type']] ?? $challenge['lab_type']
+                            );
+                            ?>
                         </span>
 
                         <h2>
