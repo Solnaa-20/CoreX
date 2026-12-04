@@ -23,10 +23,9 @@
                 <span>COREX <span class="brand-divider">/</span> CIPHERLAB</span>
             </a>
 
-            <div class="system-status">
-                <span class="status-dot"></span>
-                ENCRYPTION LAB ONLINE
-            </div>
+            <a href="/CoreX/core/dashboard.php" class="dashboard-button">
+                ← Dashboard
+            </a>
 
         </header>
 
