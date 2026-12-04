@@ -278,4 +278,43 @@ VALUES(`points`),
 VALUES(`answer_data`),
     `is_active` =
 VALUES(`is_active`);
+-- Shared Challenge Arena achievement definitions
+-- Safe: updates existing definitions or inserts missing ones.
+-- Does not delete tables or user-earned achievements.
+INSERT INTO `achievements` (
+        `achievement_id`,
+        `name`,
+        `description`,
+        `criteria`
+    )
+VALUES (
+        1,
+        'First Challenge Completed',
+        'Awarded for completing your first challenge correctly.',
+        'Complete 1 challenge correctly.'
+    ),
+    (
+        2,
+        'Century Club',
+        'Awarded for earning 100 points.',
+        'Earn at least 100 total points.'
+    ),
+    (
+        3,
+        'Challenge Master',
+        'Awarded for getting 5 correct answers.',
+        'Get 5 correct answers.'
+    ),
+    (
+        4,
+        'Challenge Champion',
+        'Awarded for earning 500 points.',
+        'Earn at least 500 total points.'
+    ) ON DUPLICATE KEY
+UPDATE `name` =
+VALUES(`name`),
+    `description` =
+VALUES(`description`),
+    `criteria` =
+VALUES(`criteria`);
 COMMIT;
