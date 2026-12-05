@@ -1,16 +1,14 @@
 <?php
-// LogicLab page entry point (modules/logiclab/logiclab.php)
-// Standalone test:  cd CoreX && php -S localhost:8000   then open /modules/logiclab/logiclab.php
+// LogicLab page
 session_start();
 
-// Integration hook: Member 5's shared auth helper (config/auth.php).
-// ASSUMPTION: it may define require_login(). If it doesn't exist yet, the page runs in dev mode.
+// config/auth.php starts the session and provides checkLogin()
 $auth = __DIR__ . '/../../config/auth.php';
 if (is_file($auth)) {
   require_once $auth;
 }
-if (function_exists('require_login')) {
-  require_login();
+if (function_exists('checkLogin')) {
+  checkLogin();
 }
 ?>
 <!DOCTYPE html>
@@ -25,6 +23,7 @@ if (function_exists('require_login')) {
 
 <body class="ll">
   <header class="ll-bar">
+    <a class="back-link" href="/CoreX/core/dashboard.php">&larr; Back to Dashboard</a>
     <h1>LogicLab</h1>
     <label class="ll-title">Circuit name
       <input id="title" type="text" maxlength="100" value="My first circuit">

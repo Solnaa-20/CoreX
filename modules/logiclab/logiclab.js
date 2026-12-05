@@ -1,7 +1,5 @@
 /* LogicLab: circuit builder, simulator, truth table and save/load.
-   Saved format (experiment_data):
-   { components:[{id,type,x,y}], connections:[{from_id,to_id,to_port}],
-     input_values:{<inputId>:0|1}, output_values:{<outputId>:0|1} }       */
+   Saved data: components, connections, input_values, output_values. */
 (() => {
   'use strict';
 
@@ -31,7 +29,7 @@
   }
   const say = t => { $('#msg').textContent = t || ''; };
 
-  /* ---------- naming and geometry ---------- */
+  // naming and geometry
   function name(c) {
     const n = state.components.filter(x => x.type === c.type).indexOf(c);
     if (c.type === 'INPUT') return String.fromCharCode(65 + (n % 26));
@@ -54,7 +52,7 @@
     return prefix + n;
   }
 
-  /* ---------- simulation ---------- */
+  // simulation
   function evaluate(inputMap) {
     const incoming = {};
     state.connections.forEach(k => { (incoming[k.to_id] = incoming[k.to_id] || [])[k.to_port] = k.from_id; });
@@ -77,7 +75,7 @@
     return { values: memo, errors: [...new Set(errors)] };
   }
 
-  /* ---------- rendering ---------- */
+  // rendering
   function render() {
     const { values, errors } = evaluate(state.inputValues);
     wiresG.replaceChildren(); nodesG.replaceChildren();
@@ -126,7 +124,7 @@
     });
   }
 
-  /* Textbook-style symbols. Port positions match block mode, so wiring works the same. */
+  // textbook gate symbols (ports sit in the same place as block mode)
   function drawSymbol(g, c, v) {
     const s = sizeOf(c.type), mid = s.h / 2, t = c.type;
     const val = v === 0 || v === 1 ? v : '?';
@@ -174,7 +172,7 @@
     if (!errors.length && state.components.some(c => c.type === 'OUTPUT')) add('Circuit is complete.', 'ok');
   }
 
-  /* ---------- interactions ---------- */
+  // interactions
   function onPort(c, kind, p) {
     if (kind === 'out') {
       state.pending = state.pending === c.id ? null : c.id;
@@ -230,7 +228,7 @@
     if ((e.key === 'Delete' || e.key === 'Backspace') && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) removeSelected();
   });
 
-  /* ---------- truth table ---------- */
+  // truth table
   function truthTable() {
     const box = $('#table'); box.replaceChildren();
     const ins = state.components.filter(c => c.type === 'INPUT');
@@ -258,7 +256,7 @@
     box.appendChild(table);
   }
 
-  /* ---------- save / load ---------- */
+  // save / load
   function exportData() {
     const { values, errors } = evaluate(state.inputValues);
     const input_values = {}, output_values = {};
@@ -340,7 +338,7 @@
     importData({}); state.currentId = null; $('#title').value = 'My first circuit'; say('');
   }
 
-  /* ---------- start-up ---------- */
+  // start-up
   const pal = $('#palette');
   ['INPUT', 'OUTPUT', 'AND', 'OR', 'NOT', 'NAND', 'NOR', 'XOR'].forEach(t => {
     const b = document.createElement('button'); b.textContent = t;

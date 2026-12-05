@@ -1,15 +1,8 @@
 <?php
-// LogicLab API (modules/logiclab/logiclab_api.php)
-//   GET  ?action=list            -> saved circuits for the logged-in user
-//   GET  ?action=load&id=N       -> one circuit
-//   POST {action:"save", experiment_id?, lab_type:"logic", title, experiment_data}
-//   POST {action:"delete", experiment_id}
-// Every response: {success, message, data}.
-//
-// INTEGRATION: config/database.php creates the mysqli connection $conn, and config/auth.php starts the
-// session and keeps the logged-in user's id in $_SESSION['user_id']. Both are loaded below.
-// DEV MODE: if config/database.php is missing, circuits are saved to logiclab_dev_store.json instead
-// (this file is for local testing only and is listed in .gitignore).
+// LogicLab API: list, load, save and delete circuits for the logged-in user.
+// GET ?action=list or ?action=load&id=N, POST (JSON) action=save or action=delete.
+// Uses $conn from config/database.php and $_SESSION['user_id'] from config/auth.php.
+// Without config/database.php it saves to logiclab_dev_store.json (local testing only).
 
 session_start();
 header('Content-Type: application/json; charset=utf-8');
@@ -18,30 +11,43 @@ header('X-Content-Type-Options: nosniff');
 $conn = null;
 $dbFile = __DIR__ . '/../../config/database.php';
 $authFile = __DIR__ . '/../../config/auth.php';
-if (is_file($dbFile)) { require_once $dbFile; }
-if (is_file($authFile)) { require_once $authFile; }
+if (is_file($dbFile)) {
+    require_once $dbFile;
+}
+if (is_file($authFile)) {
+    require_once $authFile;
+}
 $devMode = !($conn instanceof mysqli);
-if (!$devMode) { $conn->set_charset('utf8mb4'); }
+if (!$devMode) {
+    $conn->set_charset('utf8mb4');
+}
 
 const LAB_TYPE = 'logic';
 const GATE_TYPES = ['INPUT', 'OUTPUT', 'AND', 'OR', 'NOT', 'NAND', 'NOR', 'XOR'];
 const ARITY = ['INPUT' => 0, 'OUTPUT' => 1, 'NOT' => 1, 'AND' => 2, 'OR' => 2, 'NAND' => 2, 'NOR' => 2, 'XOR' => 2];
 
-function respond(bool $ok, string $msg, $data = null, int $code = 200): void {
+function respond(bool $ok, string $msg, $data = null, int $code = 200): void
+{
     http_response_code($code);
     echo json_encode(['success' => $ok, 'message' => $msg, 'data' => $data]);
     exit;
 }
 
-function current_user_id(): int {
+function current_user_id(): int
+{
     global $devMode;
-    if (!empty($_SESSION['user_id'])) { return (int)$_SESSION['user_id']; }
-    if ($devMode) { return 1; }                       // dev mode only
+    if (!empty($_SESSION['user_id'])) {
+        return (int)$_SESSION['user_id'];
+    }
+    if ($devMode) {
+        return 1;
+    }                       // dev mode only
     respond(false, 'Please log in to continue.', null, 401);
 }
 
-/* ---------- validation of experiment_data ---------- */
-function validate_logic_data($d): ?string {
+// validate experiment_data
+function validate_logic_data($d): ?string
+{
     if (!is_array($d)) return 'Circuit data is missing.';
     foreach (['components', 'connections', 'input_values', 'output_values'] as $k) {
         if (!isset($d[$k]) || !is_array($d[$k])) return "Circuit data is missing '$k'.";
@@ -71,12 +77,22 @@ function validate_logic_data($d): ?string {
     return null;
 }
 
-/* ---------- storage: MySQL (experiments table) or dev JSON file ---------- */
-function dev_file(): string { return __DIR__ . '/logiclab_dev_store.json'; }
-function dev_read(): array { return is_file(dev_file()) ? (json_decode(file_get_contents(dev_file()), true) ?: []) : []; }
-function dev_write(array $rows): void { file_put_contents(dev_file(), json_encode(array_values($rows)), LOCK_EX); }
+// storage: experiments table, or a JSON file in dev mode
+function dev_file(): string
+{
+    return __DIR__ . '/logiclab_dev_store.json';
+}
+function dev_read(): array
+{
+    return is_file(dev_file()) ? (json_decode(file_get_contents(dev_file()), true) ?: []) : [];
+}
+function dev_write(array $rows): void
+{
+    file_put_contents(dev_file(), json_encode(array_values($rows)), LOCK_EX);
+}
 
-function store_list(int $uid): array {
+function store_list(int $uid): array
+{
     global $conn, $devMode;
     if ($devMode) {
         $rows = array_filter(dev_read(), fn($r) => $r['user_id'] === $uid);
@@ -88,15 +104,20 @@ function store_list(int $uid): array {
     $st->execute();
     $rows = $st->get_result()->fetch_all(MYSQLI_ASSOC);
     $st->close();
-    foreach ($rows as &$r) { $r['experiment_id'] = (int)$r['experiment_id']; }
+    foreach ($rows as &$r) {
+        $r['experiment_id'] = (int)$r['experiment_id'];
+    }
     unset($r);
     return $rows;
 }
 
-function store_get(int $uid, int $id): ?array {
+function store_get(int $uid, int $id): ?array
+{
     global $conn, $devMode;
     if ($devMode) {
-        foreach (dev_read() as $r) { if ($r['experiment_id'] === $id && $r['user_id'] === $uid) return $r; }
+        foreach (dev_read() as $r) {
+            if ($r['experiment_id'] === $id && $r['user_id'] === $uid) return $r;
+        }
         return null;
     }
     $lab = LAB_TYPE;
@@ -111,7 +132,8 @@ function store_get(int $uid, int $id): ?array {
     return $r;
 }
 
-function store_save(int $uid, ?int $id, string $title, array $data): ?int {
+function store_save(int $uid, ?int $id, string $title, array $data): ?int
+{
     global $conn, $devMode;
     $now = date('Y-m-d H:i:s');
     if ($devMode) {
@@ -119,15 +141,19 @@ function store_save(int $uid, ?int $id, string $title, array $data): ?int {
         if ($id !== null) {
             foreach ($rows as &$r) {
                 if ($r['experiment_id'] === $id && $r['user_id'] === $uid) {
-                    $r['title'] = $title; $r['experiment_data'] = $data; $r['updated_at'] = $now;
-                    dev_write($rows); return $id;
+                    $r['title'] = $title;
+                    $r['experiment_data'] = $data;
+                    $r['updated_at'] = $now;
+                    dev_write($rows);
+                    return $id;
                 }
             }
             return null;
         }
         $newId = $rows ? max(array_column($rows, 'experiment_id')) + 1 : 1;
         $rows[] = ['experiment_id' => $newId, 'user_id' => $uid, 'title' => $title, 'experiment_data' => $data, 'updated_at' => $now];
-        dev_write($rows); return $newId;
+        dev_write($rows);
+        return $newId;
     }
     $json = json_encode($data);
     $lab = LAB_TYPE;
@@ -147,12 +173,15 @@ function store_save(int $uid, ?int $id, string $title, array $data): ?int {
     return $newId;
 }
 
-function store_delete(int $uid, int $id): bool {
+function store_delete(int $uid, int $id): bool
+{
     global $conn, $devMode;
     if ($devMode) {
-        $rows = dev_read(); $keep = array_filter($rows, fn($r) => !($r['experiment_id'] === $id && $r['user_id'] === $uid));
+        $rows = dev_read();
+        $keep = array_filter($rows, fn($r) => !($r['experiment_id'] === $id && $r['user_id'] === $uid));
         if (count($keep) === count($rows)) return false;
-        dev_write($keep); return true;
+        dev_write($keep);
+        return true;
     }
     $lab = LAB_TYPE;
     $st = $conn->prepare('DELETE FROM experiments WHERE experiment_id = ? AND user_id = ? AND lab_type = ?');
@@ -163,7 +192,7 @@ function store_delete(int $uid, int $id): bool {
     return $deleted;
 }
 
-/* ---------- routing ---------- */
+// routing
 try {
     $method = $_SERVER['REQUEST_METHOD'];
     if ($method === 'GET') {
@@ -179,7 +208,7 @@ try {
     }
 
     if ($method !== 'POST') respond(false, 'Method not allowed.', null, 405);
-    // Requiring JSON blocks plain cross-site form posts (basic CSRF protection).
+    // only accept JSON requests (blocks plain cross-site form posts)
     if (stripos($_SERVER['CONTENT_TYPE'] ?? '', 'application/json') !== 0) respond(false, 'JSON request required.', null, 415);
     $in = json_decode(file_get_contents('php://input'), true);
     if (!is_array($in)) respond(false, 'Invalid request.', null, 400);

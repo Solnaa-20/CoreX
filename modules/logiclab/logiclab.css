@@ -1,6 +1,4 @@
-/* LogicLab styles - CoreX design system.
-   Everything is scoped under .ll so it cannot break other modules.
-   Palette tokens below are the shared CoreX colours: do not change the values. */
+/* LogicLab styles. Everything is scoped under .ll so other modules are not affected. */
 .ll {
   /* backgrounds */
   --cx-bg: #080D1B;
@@ -41,7 +39,7 @@
   box-sizing: border-box;
 }
 
-/* ---------- header bar ---------- */
+/* header bar */
 .ll .ll-bar {
   display: flex;
   flex-wrap: wrap;
@@ -51,6 +49,20 @@
   background: linear-gradient(90deg, var(--cx-cyan), var(--cx-purple)) top / 100% 3px no-repeat, var(--cx-panel);
   border-bottom: 1px solid var(--cx-border);
   box-shadow: var(--cx-shadow);
+}
+
+.ll a.back-link {
+  align-self: center;
+  padding: 8px 14px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--cx-cyan);
+  border: 1px solid var(--cx-cyan);
+  border-radius: var(--cx-radius-sm);
+}
+
+.ll a.back-link:hover {
+  background: rgba(0, 212, 255, 0.12);
 }
 
 .ll h1 {
@@ -89,7 +101,7 @@
   flex-wrap: wrap;
 }
 
-/* ---------- form controls ---------- */
+/* form controls */
 .ll input[type=text] {
   padding: 8px 12px;
   font: inherit;
@@ -107,7 +119,7 @@
   border-color: var(--cx-cyan);
 }
 
-/* secondary button (default): transparent, cyan border and text */
+/* secondary button */
 .ll button {
   font: inherit;
   font-weight: 600;
@@ -123,7 +135,7 @@
   background: rgba(0, 212, 255, 0.12);
 }
 
-/* primary button: cyan to purple gradient */
+/* primary button */
 .ll button.primary {
   color: var(--cx-bg);
   border-color: transparent;
@@ -135,7 +147,7 @@
   background: linear-gradient(90deg, var(--cx-cyan), var(--cx-purple));
 }
 
-/* destructive action uses amber (warning colour) */
+/* remove / delete buttons */
 .ll button.danger {
   width: 100%;
   margin-top: 12px;
@@ -148,12 +160,13 @@
 }
 
 .ll button:focus-visible,
-.ll input:focus-visible {
+.ll input:focus-visible,
+.ll a:focus-visible {
   outline: 3px solid var(--cx-cyan);
   outline-offset: 2px;
 }
 
-/* ---------- page layout and panels ---------- */
+/* page layout and panels */
 .ll .ll-main {
   display: grid;
   grid-template-columns: 210px minmax(0, 1fr) 290px;
@@ -189,7 +202,7 @@
   max-width: 34ch;
 }
 
-/* ---------- circuit workspace ---------- */
+/* circuit workspace */
 .ll .ll-board {
   background: var(--cx-result);
   border: 1px solid var(--cx-border);
@@ -290,7 +303,7 @@
   stroke: var(--cx-purple);
 }
 
-/* ---------- status, messages, truth table ---------- */
+/* status, messages, truth table */
 .ll #status {
   margin: 0;
   padding-left: 18px;
@@ -345,7 +358,7 @@
   font-weight: 700;
 }
 
-/* ---------- saved circuits ---------- */
+/* saved circuits */
 .ll .saved {
   list-style: none;
   margin: 10px 0 0;
@@ -383,7 +396,7 @@
   border-color: var(--cx-amber);
 }
 
-/* ---------- symbol view (textbook gate shapes) ---------- */
+/* symbol view (textbook gate shapes) */
 .ll .mode {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -427,7 +440,7 @@
   pointer-events: none;
 }
 
-/* ---------- responsive ---------- */
+/* responsive */
 @media (max-width: 1100px) {
 
   /* tablet */
