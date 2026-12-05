@@ -1,7 +1,4 @@
-/* =====================================
-   1. COLOURS AND GENERAL SETTINGS
-===================================== */
-
+/*1. COLOURS AND GENERAL SETTINGS*/
 :root {
     --background: #080d1b;
     --panel: #111a2e;
@@ -44,9 +41,7 @@ button {
 }
 
 
-/* =====================================
-   2. MAIN PAGE
-===================================== */
+/*2. MAIN PAGE*/
 
 .page-shell {
     width: min(1250px, 94%);
@@ -91,9 +86,7 @@ button {
 }
 
 
-/* =====================================
-   3. INTRODUCTION
-===================================== */
+/*3. INTRODUCTION */
 
 .hero {
     text-align: center;
@@ -123,9 +116,7 @@ button {
 }
 
 
-/* =====================================
-   4. NAVIGATION TABS
-===================================== */
+/*4. NAVIGATION TABS*/
 
 .tabs {
     display: flex;
@@ -166,9 +157,7 @@ button {
 }
 
 
-/* =====================================
-   5. CONTENT PANELS
-===================================== */
+/*5. CONTENT PANELS*/
 
 .tool-panel {
     padding: 24px;
@@ -230,9 +219,7 @@ button {
 }
 
 
-/* =====================================
-   6. CAESAR LAYOUT
-===================================== */
+/*6. CAESAR LAYOUT*/
 
 /* Two columns:
    Left = input and result
@@ -261,9 +248,7 @@ button {
 }
 
 
-/* =====================================
-   7. SUBSTITUTION AND BINARY LAYOUT
-===================================== */
+/*7. SUBSTITUTION AND BINARY LAYOUT*/
 
 .tool-grid {
     display: grid;
@@ -273,9 +258,7 @@ button {
 }
 
 
-/* =====================================
-   8. INPUT AND RESULT CARDS
-===================================== */
+/*8. INPUT AND RESULT CARDS */
 
 .form-card,
 .result-card {
@@ -353,9 +336,7 @@ textarea[readonly] {
 }
 
 
-/* =====================================
-   9. SHIFT CONTROL
-===================================== */
+/* 9. SHIFT CONTROL*/
 
 .shift-heading {
     display: flex;
@@ -389,9 +370,7 @@ input[type="range"] {
 }
 
 
-/* =====================================
-   10. BUTTONS
-===================================== */
+/*10. BUTTONS*/
 
 .button-row {
     display: flex;
@@ -438,9 +417,7 @@ input[type="range"] {
 }
 
 
-/* =====================================
-   11. CAESAR WHEEL CARD
-===================================== */
+/*11. CAESAR WHEEL CARD*/
 
 .wheel-card {
     min-width: 0;
@@ -482,9 +459,7 @@ input[type="range"] {
 }
 
 
-/* =====================================
-   12. INTERACTIVE CAESAR WHEEL
-===================================== */
+/*12. INTERACTIVE CAESAR WHEEL*/
 
 .wheel-area {
     display: flex;
@@ -581,9 +556,7 @@ input[type="range"] {
 }
 
 
-/* =====================================
-   13. FOOTER
-===================================== */
+/*13. FOOTER*/
 
 .site-footer {
     display: flex;
@@ -596,9 +569,7 @@ input[type="range"] {
 }
 
 
-/* =====================================
-   14. TABLET RESPONSIVENESS
-===================================== */
+/*14. TABLET RESPONSIVENESS */
 
 @media (max-width: 900px) {
 
@@ -618,9 +589,7 @@ input[type="range"] {
 }
 
 
-/* =====================================
-   15. MOBILE RESPONSIVENESS
-===================================== */
+/*15. MOBILE RESPONSIVENESS*/
 
 @media (max-width: 600px) {
 

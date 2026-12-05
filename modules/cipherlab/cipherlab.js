@@ -1,7 +1,5 @@
 
-// ==========================================
 // 1. NAVIGATION TABS
-// ==========================================
 
 const tabButtons = document.querySelectorAll(".tab-button");
 const panels = document.querySelectorAll(".tool-panel");
@@ -24,9 +22,7 @@ tabButtons.forEach(function (button) {
 });
 
 
-// ==========================================
 // 2. CAESAR CIPHER ELEMENTS
-// ==========================================
 
 const caesarMessage = document.getElementById("caesarMessage");
 const caesarResult = document.getElementById("caesarResult");
@@ -46,9 +42,7 @@ const innerRing = document.getElementById("innerRing");
 const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
 
-// ==========================================
 // 3. CREATE THE CAESAR WHEEL
-// ==========================================
 
 function createWheel() {
     outerRing.innerHTML = "";
@@ -91,9 +85,7 @@ function createWheel() {
 }
 
 
-// ==========================================
 // 4. UPDATE THE CAESAR WHEEL
-// ==========================================
 
 function updateWheel() {
     const shiftValue = Number(shift.value);
@@ -119,9 +111,7 @@ shift.addEventListener("input", function () {
 });
 
 
-// ==========================================
 // 5. MAKE THE WHEEL DRAGGABLE
-// ==========================================
 
 let dragging = false;
 let startingAngle = 0;
@@ -204,9 +194,7 @@ innerRing.addEventListener("pointercancel", stopDragging);
 innerRing.addEventListener("lostpointercapture", stopDragging);
 
 
-// ==========================================
 // 6. CAESAR ENCRYPTION AND DECRYPTION
-// ==========================================
 
 function caesarCipher(text, shiftValue) {
     let output = "";
@@ -243,9 +231,7 @@ function caesarCipher(text, shiftValue) {
 }
 
 
-// ==========================================
 // 7. CAESAR ENCRYPT BUTTON
-// ==========================================
 
 encryptBtn.addEventListener("click", function () {
     const text = caesarMessage.value;
@@ -262,9 +248,7 @@ encryptBtn.addEventListener("click", function () {
 });
 
 
-// ==========================================
 // 8. CAESAR DECRYPT BUTTON
-// ==========================================
 
 decryptBtn.addEventListener("click", function () {
     const text = caesarMessage.value;
@@ -281,9 +265,7 @@ decryptBtn.addEventListener("click", function () {
 });
 
 
-// ==========================================
 // 9. COPY AND CLEAR CAESAR
-// ==========================================
 
 copyCaesar.addEventListener("click", async function () {
     if (caesarResult.value === "") {
@@ -308,9 +290,7 @@ clearCaesar.addEventListener("click", function () {
 });
 
 
-// ==========================================
 // 10. SUBSTITUTION CIPHER ELEMENTS
-// ==========================================
 
 const subMessage = document.getElementById("subMessage");
 const subKey = document.getElementById("subKey");
@@ -321,9 +301,7 @@ const subDecryptBtn = document.getElementById("subDecryptBtn");
 const clearSub = document.getElementById("clearSub");
 
 
-// ==========================================
 // 11. VALIDATE SUBSTITUTION KEY
-// ==========================================
 
 function validateSubstitutionKey(key) {
     key = key.toUpperCase();
@@ -346,9 +324,7 @@ function validateSubstitutionKey(key) {
 }
 
 
-// ==========================================
 // 12. SUBSTITUTION ENCRYPTION AND DECRYPTION
-// ==========================================
 
 function substitutionCipher(text, key, decrypt = false) {
     const originalAlphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -385,9 +361,7 @@ function substitutionCipher(text, key, decrypt = false) {
 }
 
 
-// ==========================================
 // 13. SUBSTITUTION ENCRYPT BUTTON
-// ==========================================
 
 subEncryptBtn.addEventListener("click", function () {
     const text = subMessage.value;
@@ -407,9 +381,7 @@ subEncryptBtn.addEventListener("click", function () {
 });
 
 
-// ==========================================
 // 14. SUBSTITUTION DECRYPT BUTTON
-// ==========================================
 
 subDecryptBtn.addEventListener("click", function () {
     const text = subMessage.value;
@@ -429,9 +401,7 @@ subDecryptBtn.addEventListener("click", function () {
 });
 
 
-// ==========================================
 // 15. CLEAR SUBSTITUTION
-// ==========================================
 
 clearSub.addEventListener("click", function () {
     subMessage.value = "";
@@ -440,9 +410,7 @@ clearSub.addEventListener("click", function () {
 });
 
 
-// ==========================================
 // 16. BINARY CONVERTER ELEMENTS
-// ==========================================
 
 const binaryInput = document.getElementById("binaryInput");
 const binaryResult = document.getElementById("binaryResult");
@@ -452,9 +420,7 @@ const binaryToTextBtn = document.getElementById("binaryToTextBtn");
 const clearBinary = document.getElementById("clearBinary");
 
 
-// ==========================================
 // 17. TEXT TO BINARY CONVERSION
-// ==========================================
 
 textToBinaryBtn.addEventListener("click", function () {
     const text = binaryInput.value;
@@ -484,9 +450,7 @@ textToBinaryBtn.addEventListener("click", function () {
 });
 
 
-// ==========================================
 // 18. BINARY TO TEXT CONVERSION
-// ==========================================
 
 binaryToTextBtn.addEventListener("click", function () {
     const binary = binaryInput.value.trim();
@@ -518,9 +482,7 @@ binaryToTextBtn.addEventListener("click", function () {
 });
 
 
-// ==========================================
 // 19. CLEAR BINARY CONVERTER
-// ==========================================
 
 clearBinary.addEventListener("click", function () {
     binaryInput.value = "";
@@ -528,9 +490,7 @@ clearBinary.addEventListener("click", function () {
 });
 
 
-// ==========================================
 // 20. SAVE AND LOAD EXPERIMENTS
-// ==========================================
 
 const experimentTitle = document.getElementById("experimentTitle");
 const saveExperimentBtn = document.getElementById("saveExperimentBtn");
@@ -541,9 +501,7 @@ const savedExperiments = document.getElementById("savedExperiments");
 const API_URL = "cipherlab_api.php";
 
 
-// ==========================================
 // 21. GET CURRENT EXPERIMENT DATA
-// ==========================================
 
 function getCurrentExperiment() {
 
@@ -584,9 +542,7 @@ function getCurrentExperiment() {
 }
 
 
-// ==========================================
 // 22. SAVE EXPERIMENT
-// ==========================================
 
 saveExperimentBtn.addEventListener("click", async function () {
 
@@ -645,9 +601,7 @@ saveExperimentBtn.addEventListener("click", async function () {
 });
 
 
-// ==========================================
 // 23. LOAD SAVED EXPERIMENTS
-// ==========================================
 
 loadExperimentsBtn.addEventListener("click", async function () {
 
@@ -717,9 +671,7 @@ loadExperimentsBtn.addEventListener("click", async function () {
 });
 
 
-// ==========================================
 // 24. OPEN A SAVED EXPERIMENT
-// ==========================================
 
 function openExperiment(experiment) {
 
@@ -759,9 +711,7 @@ function openExperiment(experiment) {
 }
 
 
-// ==========================================
 // 25. SWITCH TABS PROGRAMMATICALLY
-// ==========================================
 
 function switchTab(tabName) {
 

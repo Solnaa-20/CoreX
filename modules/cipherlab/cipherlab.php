@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -42,13 +41,10 @@
                 Explore encryption, experiment with ciphers
                 and discover how information is transformed.
             </p>
-
         </section>
-
 
         <!-- NAVIGATION TABS -->
         <nav class="tabs">
-
             <button class="tab-button active" data-tab="caesar">
                 <span class="tab-number">01</span>
                 Caesar Cipher
@@ -67,37 +63,26 @@
         </nav>
 
 
-        <!-- ================================= -->
         <!-- TAB 1: CAESAR CIPHER -->
-        <!-- ================================= -->
-
         <section class="tool-panel" id="caesar">
-
             <div class="section-heading">
-
                 <div>
                     <p class="eyebrow">CLASSICAL ENCRYPTION / 01</p>
-
                     <h2>Caesar Cipher</h2>
-
                     <p>
                         Shift each letter forward or backward
                         through the alphabet.
                     </p>
                 </div>
-
                 <div class="section-icon">↔</div>
-
             </div>
 
 
             <!-- CAESAR MAIN LAYOUT -->
             <div class="caesar-layout">
 
-
                 <!-- INPUT AND CONTROLS -->
                 <div class="form-card">
-
                     <label for="caesarMessage">
                         Your message
                     </label>
@@ -110,13 +95,10 @@
 
                     <!-- SHIFT CONTROL -->
                     <div class="shift-heading">
-
                         <label for="shift">
                             Shift value
                         </label>
-
                         <span id="shiftDisplay">3</span>
-
                     </div>
 
                     <input
@@ -151,13 +133,11 @@
                         >
                             Decrypt message
                         </button>
-
                     </div>
 
 
                     <!-- EXTRA BUTTONS -->
                     <div class="button-row">
-
                         <button
                             type="button"
                             class="secondary-button"
@@ -173,21 +153,17 @@
                         >
                             Clear
                         </button>
-
                     </div>
-
                 </div>
 
 
                 <!-- OUTPUT -->
                 <div class="result-card">
-
                     <div class="card-heading">
 
                         <h3>Result</h3>
 
                         <span class="mini-label">OUTPUT</span>
-
                     </div>
 
                     <textarea
@@ -201,32 +177,24 @@
 
                 <!-- CAESAR CIPHER WHEEL -->
                 <div class="wheel-card">
-
                     <div class="wheel-heading">
-
                         <div>
                             <p class="eyebrow">VISUAL ENCRYPTION</p>
-
                             <h3>Caesar Cipher Wheel</h3>
-
                             <p>
                                 Drag the inner ring or change the shift
                                 slider to rotate the alphabet.
                             </p>
                         </div>
-
                         <span class="wheel-status">
                             LIVE WHEEL
                         </span>
-
                     </div>
 
 
                     <!-- INTERACTIVE WHEEL -->
                     <div class="wheel-area">
-
                         <div class="cipher-wheel" id="cipherWheel">
-
                             <div
                                 class="wheel-ring outer-ring"
                                 id="outerRing"
@@ -238,68 +206,47 @@
                             ></div>
 
                             <div class="wheel-center">
-
                                 <span class="center-small">
                                     COREX
                                 </span>
-
                                 <strong>CAESAR</strong>
 
                                 <span class="center-small">
                                     SHIFT <span id="wheelShift">3</span>
                                 </span>
-
                             </div>
-
                         </div>
-
                     </div>
-
 
                     <p class="wheel-caption">
                         OUTER RING: ORIGINAL ALPHABET
                         <span>•</span>
                         INNER RING: SHIFTED ALPHABET
                     </p>
-
                 </div>
-
             </div>
-
         </section>
 
 
-
-        <!-- ================================= -->
         <!-- TAB 2: SUBSTITUTION CIPHER -->
-        <!-- ================================= -->
-
         <section class="tool-panel" id="substitution" hidden>
-
             <div class="section-heading">
-
                 <div>
                     <p class="eyebrow">CLASSICAL ENCRYPTION / 02</p>
-
                     <h2>Substitution Cipher</h2>
-
                     <p>
                         Replace each alphabet letter using a
                         26-letter substitution key.
                     </p>
                 </div>
-
                 <div class="section-icon">⌘</div>
-
             </div>
-
 
             <div class="tool-grid">
 
 
                 <!-- INPUT -->
                 <div class="form-card">
-
                     <label for="subMessage">
                         Your message
                     </label>
@@ -308,7 +255,6 @@
                         id="subMessage"
                         placeholder="Type a message to encrypt or decrypt..."
                     ></textarea>
-
 
                     <label for="subKey">
                         Substitution alphabet
@@ -326,10 +272,8 @@
                         The key is matched by letter position.
                     </p>
 
-
                     <!-- BUTTONS -->
                     <div class="button-row">
-
                         <button
                             type="button"
                             class="primary-button"
@@ -345,7 +289,6 @@
                         >
                             Decrypt message
                         </button>
-
                     </div>
 
 
@@ -356,19 +299,14 @@
                     >
                         Clear
                     </button>
-
                 </div>
 
 
                 <!-- OUTPUT -->
                 <div class="result-card">
-
                     <div class="card-heading">
-
                         <h3>Result</h3>
-
                         <span class="mini-label">OUTPUT</span>
-
                     </div>
 
                     <textarea
@@ -384,15 +322,9 @@
         </section>
 
 
-
-        <!-- ================================= -->
         <!-- TAB 3: BINARY CONVERTER -->
-        <!-- ================================= -->
-
         <section class="tool-panel" id="binary" hidden>
-
             <div class="section-heading">
-
                 <div>
                     <p class="eyebrow">NUMBER REPRESENTATION / 03</p>
 
@@ -403,9 +335,7 @@
                         8-bit binary and convert binary back to text.
                     </p>
                 </div>
-
                 <div class="section-icon">01</div>
-
             </div>
 
 
@@ -423,7 +353,6 @@
                         id="binaryInput"
                         placeholder="Enter text, or binary groups such as 01001000 01101001..."
                     ></textarea>
-
 
                     <!-- CONVERSION BUTTONS -->
                     <div class="button-row">
@@ -443,7 +372,6 @@
                         >
                             Binary to text
                         </button>
-
                     </div>
 
 
@@ -460,19 +388,14 @@
                         Supports ASCII characters.
                         Binary input must contain valid 8-bit groups.
                     </p>
-
                 </div>
 
 
                 <!-- OUTPUT -->
                 <div class="result-card">
-
                     <div class="card-heading">
-
                         <h3>Result</h3>
-
                         <span class="mini-label">OUTPUT</span>
-
                     </div>
 
                     <textarea
@@ -480,11 +403,8 @@
                         placeholder="Your converted result will appear here..."
                         readonly
                     ></textarea>
-
                 </div>
-
             </div>
-
         </section>
 
 
@@ -543,15 +463,10 @@
 
         <!-- FOOTER -->
         <footer class="site-footer">
-
             <span>COREX / CIPHERLAB</span>
-
             <span>EXPLORE. EXPERIMENT. ENGINEER.</span>
-
         </footer>
-
     </div>
-
 
     <!-- JAVASCRIPT -->
     <script src="cipherlab.js"></script>

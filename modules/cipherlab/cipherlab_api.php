@@ -1,10 +1,6 @@
-
 <?php
 
-
-// ==========================================
 // 1. START SESSION AND SET RESPONSE TYPE
-// ==========================================
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -12,16 +8,12 @@ if (session_status() === PHP_SESSION_NONE) {
 
 header("Content-Type: application/json; charset=UTF-8");
 
-// ==========================================
 // 2. LOAD SHARED COREX CONFIGURATION
-// ==========================================
-
 require_once __DIR__ . "/../../config/database.php";
 require_once __DIR__ . "/../../config/auth.php";
 
-// ==========================================
+
 // 3. API RESPONSE FUNCTION
-// ==========================================
 
 function sendResponse($statusCode, $success, $message, $data = null)
 {
@@ -40,12 +32,8 @@ function sendResponse($statusCode, $success, $message, $data = null)
     exit;
 }
 
-// ==========================================
-// 4. CHECK DATABASE CONNECTION
-// ==========================================
 
-// The shared database.php must create
-// a MySQLi connection called $conn.
+// 4. CHECK DATABASE CONNECTION
 
 if (!isset($conn) || !($conn instanceof mysqli)) {
     sendResponse(
@@ -63,12 +51,7 @@ if (!$conn->set_charset("utf8mb4")) {
     sendResponse(500, false, "Could not configure database character encoding.");
 }
 
-// ==========================================
 // 5. CHECK USER AUTHENTICATION
-// ==========================================
-
-// The user ID comes from the PHP session.
-// Never accept a user ID directly from the browser.
 
 if (
     !isset($_SESSION["user_id"]) ||
@@ -84,9 +67,8 @@ if (
 
 $userId = (int) $_SESSION["user_id"];
 
-// ==========================================
+
 // 6. CHECK REQUEST METHOD
-// ==========================================
 
 $requestMethod = $_SERVER["REQUEST_METHOD"];
 
@@ -100,9 +82,7 @@ if (!in_array($requestMethod, ["GET", "POST"], true)) {
     );
 }
 
-// ==========================================
 // 7. GET - RETRIEVE EXPERIMENTS
-// ==========================================
 
 if ($requestMethod === "GET") {
 
@@ -119,9 +99,8 @@ if ($requestMethod === "GET") {
         sendResponse(400, false, "Invalid experiment ID.");
     }
 
-    // --------------------------------------
+    
     // 7A. RETRIEVE ONE EXPERIMENT
-    // --------------------------------------
 
     if ($experimentId !== null) {
 
@@ -150,9 +129,7 @@ if ($requestMethod === "GET") {
 
     } else {
 
-        // --------------------------------------
         // 7B. RETRIEVE ALL USER EXPERIMENTS
-        // --------------------------------------
 
         $sql = "
             SELECT
@@ -177,9 +154,8 @@ if ($requestMethod === "GET") {
         $stmt->bind_param("i", $userId);
     }
 
-    // --------------------------------------
+    
     // 7C. EXECUTE QUERY
-    // --------------------------------------
 
     if (!$stmt->execute()) {
         $stmt->close();
@@ -197,9 +173,8 @@ if ($requestMethod === "GET") {
 
     $experiments = [];
 
-    // --------------------------------------
+    
     // 7D. PROCESS RETRIEVED RECORDS
-    // --------------------------------------
 
     while ($row = $result->fetch_assoc()) {
 
@@ -227,17 +202,14 @@ if ($requestMethod === "GET") {
 
     $stmt->close();
 
-    // --------------------------------------
     // 7E. CHECK IF REQUESTED EXPERIMENT EXISTS
-    // --------------------------------------
-
+    
     if ($experimentId !== null && count($experiments) === 0) {
         sendResponse(404, false, "Experiment not found.");
     }
 
-    // --------------------------------------
+
     // 7F. RETURN EXPERIMENTS
-    // --------------------------------------
 
     sendResponse(
         200,
@@ -247,28 +219,19 @@ if ($requestMethod === "GET") {
     );
 }
 
-// ==========================================
 // 8. POST - SAVE A NEW EXPERIMENT
-// ==========================================
 
 if ($requestMethod === "POST") {
-
-    // --------------------------------------
     // 8A. READ JSON REQUEST BODY
-    // --------------------------------------
 
     $rawInput = file_get_contents("php://input");
-
     $input = json_decode($rawInput, true);
 
     if (!is_array($input) || json_last_error() !== JSON_ERROR_NONE) {
         sendResponse(400, false, "Invalid JSON request body.");
     }
 
-    // --------------------------------------
     // 8B. VALIDATE REQUIRED FIELDS
-    // --------------------------------------
-
     $title = isset($input["title"]) && is_string($input["title"])
         ? trim($input["title"])
         : "";
@@ -291,10 +254,7 @@ if ($requestMethod === "POST") {
         sendResponse(400, false, "Valid experiment data is required.");
     }
 
-    // --------------------------------------
     // 8C. VALIDATE CIPHER TYPE
-    // --------------------------------------
-
     $allowedCiphers = [
         "caesar",
         "substitution",
@@ -311,10 +271,8 @@ if ($requestMethod === "POST") {
         );
     }
 
-    // --------------------------------------
+    
     // 8D. CONVERT EXPERIMENT DATA TO JSON
-    // --------------------------------------
-
     $experimentJson = json_encode(
         $experimentData,
         JSON_UNESCAPED_UNICODE
@@ -328,10 +286,7 @@ if ($requestMethod === "POST") {
         );
     }
 
-    // --------------------------------------
     // 8E. INSERT EXPERIMENT INTO DATABASE
-    // --------------------------------------
-
     $labType = "cipherlab";
 
     $sql = "
@@ -373,9 +328,7 @@ if ($requestMethod === "POST") {
 
     $stmt->close();
 
-    // --------------------------------------
     // 8F. RETURN SUCCESS RESPONSE
-    // --------------------------------------
 
     sendResponse(
         201,
