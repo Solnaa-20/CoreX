@@ -23,13 +23,13 @@ The platform brings together learning activities, user accounts, and challenge-b
 - MySQL
 
 # **Installation and Setup**
-1)Install and open XAMPP.
-2)Start Apache and MySQL.
-3)Copy the CoreX project folder into the htdocs directory.
-4)Open phpMyAdmin.
-5)Create the corex database.
-6)Import the project's SQL databases files.
-7)Check the database settings in config/database.php.
+1. Install and open XAMPP.
+2. Start Apache and MySQL.
+3. Copy the CoreX project folder into the htdocs directory.
+4. Open phpMyAdmin.
+5. Create the corex database.
+6. Import the project's SQL databases files.
+7. Check the database settings in config/database.php.
 
 # **Accessing the Website**
 Open the following URL in your browser:
