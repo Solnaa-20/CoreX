@@ -1,15 +1,8 @@
 <?php
-// LogicLab API (modules/logiclab/logiclab_api.php)
-//   GET  ?action=list            -> saved circuits for the logged-in user
-//   GET  ?action=load&id=N       -> one circuit
-//   POST {action:"save", experiment_id?, lab_type:"logic", title, experiment_data}
-//   POST {action:"delete", experiment_id}
-// Every response: {success, message, data}.
-//
-// INTEGRATION: config/database.php creates the mysqli connection $conn, and config/auth.php starts the
-// session and keeps the logged-in user's id in $_SESSION['user_id']. Both are loaded below.
-// DEV MODE: if config/database.php is missing, circuits are saved to logiclab_dev_store.json instead
-// (this file is for local testing only and is listed in .gitignore).
+// LogicLab API: list, load, save and delete circuits for the logged-in user.
+// GET ?action=list or ?action=load&id=N, POST (JSON) action=save or action=delete.
+// Uses $conn from config/database.php and $_SESSION['user_id'] from config/auth.php.
+// Without config/database.php it saves to logiclab_dev_store.json (local testing only).
 
 session_start();
 header('Content-Type: application/json; charset=utf-8');
@@ -40,7 +33,7 @@ function current_user_id(): int {
     respond(false, 'Please log in to continue.', null, 401);
 }
 
-/* ---------- validation of experiment_data ---------- */
+// validate experiment_data
 function validate_logic_data($d): ?string {
     if (!is_array($d)) return 'Circuit data is missing.';
     foreach (['components', 'connections', 'input_values', 'output_values'] as $k) {
@@ -71,7 +64,7 @@ function validate_logic_data($d): ?string {
     return null;
 }
 
-/* ---------- storage: MySQL (experiments table) or dev JSON file ---------- */
+// storage: experiments table, or a JSON file in dev mode
 function dev_file(): string { return __DIR__ . '/logiclab_dev_store.json'; }
 function dev_read(): array { return is_file(dev_file()) ? (json_decode(file_get_contents(dev_file()), true) ?: []) : []; }
 function dev_write(array $rows): void { file_put_contents(dev_file(), json_encode(array_values($rows)), LOCK_EX); }
@@ -163,7 +156,7 @@ function store_delete(int $uid, int $id): bool {
     return $deleted;
 }
 
-/* ---------- routing ---------- */
+// routing
 try {
     $method = $_SERVER['REQUEST_METHOD'];
     if ($method === 'GET') {
@@ -179,7 +172,7 @@ try {
     }
 
     if ($method !== 'POST') respond(false, 'Method not allowed.', null, 405);
-    // Requiring JSON blocks plain cross-site form posts (basic CSRF protection).
+    // only accept JSON requests (blocks plain cross-site form posts)
     if (stripos($_SERVER['CONTENT_TYPE'] ?? '', 'application/json') !== 0) respond(false, 'JSON request required.', null, 415);
     $in = json_decode(file_get_contents('php://input'), true);
     if (!is_array($in)) respond(false, 'Invalid request.', null, 400);
