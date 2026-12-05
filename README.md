@@ -4,7 +4,7 @@
 CoreX is an interactive technology workshop designed to provide users with access to different learning modules and challenges through a central web platform.
 The platform brings together learning activities, user accounts, and challenge-based experiences in one website.
 
-#**Features**
+# **Features**
 - User registration and login
 - Student dashboard
 - User profile
