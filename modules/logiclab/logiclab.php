@@ -1,30 +1,27 @@
 <?php
-// LogicLab page entry point (modules/logiclab/logiclab.php)
-// Standalone test:  cd CoreX && php -S localhost:8000   then open /modules/logiclab/logiclab.php
+// LogicLab page
 session_start();
 
-// Integration hook: Member 5's shared auth helper (config/auth.php).
-// ASSUMPTION: it may define require_login(). If it doesn't exist yet, the page runs in dev mode.
+// config/auth.php starts the session and provides checkLogin()
 $auth = __DIR__ . '/../../config/auth.php';
 if (is_file($auth)) {
-  require_once $auth;
+    require_once $auth;
 }
-if (function_exists('require_login')) {
-  require_login();
+if (function_exists('checkLogin')) {
+    checkLogin();
 }
 ?>
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LogicLab – CoreX</title>
   <link rel="stylesheet" href="logiclab.css">
 </head>
-
 <body class="ll">
   <header class="ll-bar">
+    <a class="back-link" href="/CoreX/core/dashboard.php">&larr; Back to Dashboard</a>
     <h1>LogicLab</h1>
     <label class="ll-title">Circuit name
       <input id="title" type="text" maxlength="100" value="My first circuit">
@@ -53,10 +50,10 @@ if (function_exists('require_login')) {
       <svg id="workspace" viewBox="0 0 900 520" role="img" aria-label="Circuit workspace">
         <defs>
           <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
-            <circle cx="2" cy="2" r="1.2" class="dot" />
+            <circle cx="2" cy="2" r="1.2" class="dot"/>
           </pattern>
         </defs>
-        <rect width="900" height="520" fill="url(#dots)" class="bg" />
+        <rect width="900" height="520" fill="url(#dots)" class="bg"/>
         <g id="wires"></g>
         <g id="nodes"></g>
       </svg>
@@ -77,10 +74,7 @@ if (function_exists('require_login')) {
     </aside>
   </main>
 
-  <script>
-    window.LOGICLAB_API = 'logiclab_api.php';
-  </script>
+  <script>window.LOGICLAB_API = 'logiclab_api.php';</script>
   <script src="logiclab.js"></script>
 </body>
-
 </html>
