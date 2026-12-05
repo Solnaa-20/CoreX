@@ -1,6 +1,6 @@
-##CoreX – Interactive Technology Workshop
+## CoreX – Interactive Technology Workshop
 
-#**About the Project**
+# **About the Project**
 CoreX is an interactive technology workshop designed to provide users with access to different learning modules and challenges through a central web platform.
 The platform brings together learning activities, user accounts, and challenge-based experiences in one website.
 
@@ -15,14 +15,14 @@ The platform brings together learning activities, user accounts, and challenge-b
 - Challenge Arena
 - Role-based access control
 
-#**Technologies Used**
+# **Technologies Used**
 - HTML
 - CSS
 - JavaScript
 - PHP
 - MySQL
 
-#**Installation and Setup**
+# **Installation and Setup**
 1)Install and open XAMPP.
 2)Start Apache and MySQL.
 3)Copy the CoreX project folder into the htdocs directory.
@@ -31,7 +31,7 @@ The platform brings together learning activities, user accounts, and challenge-b
 6)Import the project's SQL databases files.
 7)Check the database settings in config/database.php.
 
-#**Accessing the Website**
+# **Accessing the Website**
 Open the following URL in your browser:
 
 http://localhost/CoreX/index.php
