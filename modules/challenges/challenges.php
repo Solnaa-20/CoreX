@@ -43,6 +43,11 @@ if (!$result) {
     </header>
 
     <main class="container">
+        <div class="dashboard-navigation">
+            <a href="../../core/dashboard.php" class="dashboard-back-btn">
+                <span>&larr;</span> Dashboard
+            </a>
+        </div>
 
         <section class="filters">
             <input

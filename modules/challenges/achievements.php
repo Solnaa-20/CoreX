@@ -54,7 +54,14 @@ $result = $stmt->get_result();
 
     <main class="container">
 
-        <section class="challenge-grid">
+    <!-- Back to Dashboard Button -->
+    <div class="dashboard-navigation">
+        <a href="../../core/dashboard.php" class="dashboard-back-btn">
+            <span>&larr;</span> Dashboard
+        </a>
+    </div>
+
+    <section class="challenge-grid">
 
             <?php while ($achievement = $result->fetch_assoc()): ?>
 
