@@ -19,7 +19,6 @@
         <header class="site-header">
 
             <a href="#" class="brand">
-                <span class="brand-mark">C</span>
                 <span>COREX <span class="brand-divider">/</span> CIPHERLAB</span>
             </a>
 

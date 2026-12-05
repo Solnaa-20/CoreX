@@ -1,21 +1,6 @@
 
 <?php
-/**
- * CoreX - CipherLab API
- *
- * Responsibilities:
- * - Save CipherLab experiments (POST)
- * - Retrieve the logged-in user's experiments (GET)
- *
- * Database table: experiments
- *
- * Shared dependencies:
- * - config/database.php
- * - config/auth.php
- *
- * Expected shared connection: $conn (MySQLi)
- * Expected authenticated session: $_SESSION['user_id']
- */
+
 
 // ==========================================
 // 1. START SESSION AND SET RESPONSE TYPE
