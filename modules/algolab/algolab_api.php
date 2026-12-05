@@ -1,191 +1,184 @@
 <?php
-session_start();
-header('Content-Type: application/json; charset=utf-8');
 
-$dbConfigPath = __DIR__ . '/../../config/database.php';
-if (file_exists($dbConfigPath)) {
-    require_once $dbConfigPath;
-} else {
-    $host = '127.0.0.1';
-    $db   = 'corex';
-    $user = 'root';
-    $pass = '';
-    $charset = 'utf8mb4';
-    $dsn = "mysql:host=$host;dbname=$db;charset=$charset";
-    try {
-        $pdo = new PDO($dsn, $user, $pass, [
-            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-        ]);
-    } catch (PDOException $e) {
-        http_response_code(500);
-        echo json_encode([
-            'success' => false,
-            'message' => 'Database connection failed.',
-            'data' => null
-        ]);
-        exit;
-    }
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
 }
 
-$userId = isset($_SESSION['user_id']) ? (int)$_SESSION['user_id'] : 0;
-if ($userId <= 0) {
-    http_response_code(401);
-    echo json_encode([
-        'success' => false,
-        'message' => 'Unauthorized. Please log in to access AlgoLab experiments.',
-        'data' => null
-    ]);
+header("Content-Type: application/json; charset=UTF-8");
+
+require_once __DIR__ . "/../../config/database.php";
+
+$authPath = __DIR__ . "/../../config/auth.php";
+if (file_exists($authPath)) {
+    require_once $authPath;
+}
+
+function sendResponse($statusCode, $success, $message, $data = null)
+{
+    http_response_code($statusCode);
+
+    $response = [
+        "success" => $success,
+        "message" => $message
+    ];
+
+    if ($data !== null) {
+        $response["data"] = $data;
+    }
+
+    echo json_encode($response, JSON_UNESCAPED_UNICODE);
     exit;
 }
 
-$method = $_SERVER['REQUEST_METHOD'];
-$input = json_decode(file_get_contents('php://input'), true) ?? [];
-$action = $_GET['action'] ?? ($input['action'] ?? '');
+if (!isset($conn) || !($conn instanceof mysqli)) {
+    sendResponse(503, false, "CoreX database connection is not configured.");
+}
 
-$allowedAlgorithms = ['bubble_sort', 'selection_sort', 'linear_search', 'binary_search'];
+if ($conn->connect_error) {
+    sendResponse(500, false, "Database connection failed.");
+}
 
-if ($method === 'GET' && $action === 'list') {
-    $stmt = $pdo->prepare(
+if (!$conn->set_charset("utf8mb4")) {
+    sendResponse(500, false, "Could not configure database character encoding.");
+}
+
+if (!isset($_SESSION["user_id"]) || !is_numeric($_SESSION["user_id"]) || (int)$_SESSION["user_id"] < 1) {
+    sendResponse(401, false, "Please log in to access AlgoLab experiments.");
+}
+
+$userId = (int)$_SESSION["user_id"];
+$method = $_SERVER["REQUEST_METHOD"];
+$rawInput = file_get_contents("php://input");
+$parsedInput = json_decode($rawInput ?: "", true);
+$input = is_array($parsedInput) ? $parsedInput : [];
+$action = $_GET["action"] ?? ($input["action"] ?? "");
+
+$allowedAlgorithms = ["bubble_sort", "selection_sort", "linear_search", "binary_search"];
+
+if ($method === "GET" && $action === "list") {
+    $stmt = $conn->prepare(
         "SELECT experiment_id, user_id, lab_type, title, experiment_data, created_at, updated_at
          FROM experiments
-         WHERE user_id = :user_id AND lab_type = 'algorithm'
-         ORDER BY updated_at DESC"
+         WHERE user_id = ? AND lab_type = 'algorithm'
+         ORDER BY created_at DESC"
     );
-    $stmt->execute([':user_id' => $userId]);
-    $rows = $stmt->fetchAll();
-
-    foreach ($rows as &$row) {
-        $row['experiment_id'] = (int)$row['experiment_id'];
-        $row['user_id'] = (int)$row['user_id'];
-        $row['experiment_data'] = json_decode($row['experiment_data'], true);
+    if (!$stmt) {
+        sendResponse(500, false, "Could not prepare database query: " . $conn->error);
     }
 
-    echo json_encode([
-        'success' => true,
-        'message' => 'AlgoLab experiments retrieved.',
-        'data' => ['experiments' => $rows]
+    $stmt->bind_param("i", $userId);
+    if (!$stmt->execute()) {
+        $stmt->close();
+        sendResponse(500, false, "Could not retrieve experiments.");
+    }
+
+    $result = $stmt->get_result();
+    $rows = [];
+    while ($row = $result->fetch_assoc()) {
+        $row["experiment_id"] = (int)$row["experiment_id"];
+        $row["user_id"] = (int)$row["user_id"];
+        $decoded = json_decode($row["experiment_data"], true);
+        $row["experiment_data"] = is_array($decoded) ? $decoded : [];
+        $rows[] = $row;
+    }
+    $stmt->close();
+
+    sendResponse(200, true, "AlgoLab experiments retrieved successfully.", [
+        "experiments" => $rows
     ]);
-    exit;
 }
 
-if ($method === 'POST' && $action === 'save') {
-    $title = trim((string)($input['title'] ?? ''));
-    $expData = $input['experiment_data'] ?? null;
+if ($method === "POST" && $action === "save") {
+    $title = isset($input["title"]) && is_string($input["title"]) ? trim($input["title"]) : "";
+    $expData = $input["experiment_data"] ?? null;
 
-    if ($title === '' || strlen($title) > 120) {
-        http_response_code(400);
-        echo json_encode([
-            'success' => false,
-            'message' => 'Experiment title must be between 1 and 120 characters.',
-            'data' => null
-        ]);
-        exit;
+    if ($title === "" || strlen($title) > 100) {
+        sendResponse(400, false, "Experiment title must be between 1 and 100 characters.");
     }
 
-    if (!is_array($expData) || !in_array($expData['algorithm'] ?? '', $allowedAlgorithms, true)) {
-        http_response_code(400);
-        echo json_encode([
-            'success' => false,
-            'message' => 'Invalid algorithm specified.',
-            'data' => null
-        ]);
-        exit;
+    if (!is_array($expData) || !in_array($expData["algorithm"] ?? "", $allowedAlgorithms, true)) {
+        sendResponse(400, false, "Invalid algorithm specified.");
     }
 
-    if (!isset($expData['dataset']) || !is_array($expData['dataset']) || count($expData['dataset']) === 0 || count($expData['dataset']) > 30) {
-        http_response_code(400);
-        echo json_encode([
-            'success' => false,
-            'message' => 'Dataset must contain between 1 and 30 numeric items.',
-            'data' => null
-        ]);
-        exit;
+    if (!isset($expData["dataset"]) || !is_array($expData["dataset"]) || count($expData["dataset"]) === 0 || count($expData["dataset"]) > 30) {
+        sendResponse(400, false, "Dataset must contain between 1 and 30 numeric items.");
     }
 
-    foreach ($expData['dataset'] as $val) {
+    foreach ($expData["dataset"] as $val) {
         if (!is_int($val) && !is_float($val)) {
-            http_response_code(400);
-            echo json_encode([
-                'success' => false,
-                'message' => 'All dataset elements must be numeric.',
-                'data' => null
-            ]);
-            exit;
+            sendResponse(400, false, "All dataset elements must be numeric.");
         }
     }
 
     $sanitizedPayload = [
-        'algorithm'    => $expData['algorithm'],
-        'dataset'      => array_values($expData['dataset']),
-        'target_value' => isset($expData['target_value']) && is_numeric($expData['target_value']) ? (float)$expData['target_value'] : null,
-        'speed_ms'     => isset($expData['speed_ms']) ? (int)$expData['speed_ms'] : 500,
-        'last_metrics' => is_array($expData['last_metrics'] ?? null) ? $expData['last_metrics'] : null
+        "algorithm"    => $expData["algorithm"],
+        "dataset"      => array_values($expData["dataset"]),
+        "target_value" => isset($expData["target_value"]) && is_numeric($expData["target_value"]) ? (float)$expData["target_value"] : null,
+        "speed_ms"     => isset($expData["speed_ms"]) ? (int)$expData["speed_ms"] : 500,
+        "last_metrics" => is_array($expData["last_metrics"] ?? null) ? $expData["last_metrics"] : null
     ];
 
-    $jsonPayload = json_encode($sanitizedPayload);
+    $jsonPayload = json_encode($sanitizedPayload, JSON_UNESCAPED_UNICODE);
+    if ($jsonPayload === false) {
+        sendResponse(400, false, "Experiment data could not be encoded.");
+    }
 
-    $stmt = $pdo->prepare(
-        "INSERT INTO experiments (user_id, lab_type, title, experiment_data, created_at, updated_at)
-         VALUES (:user_id, 'algorithm', :title, :experiment_data, NOW(), NOW())"
+    $labType = "algorithm";
+    $stmt = $conn->prepare(
+        "INSERT INTO experiments (user_id, lab_type, title, experiment_data) VALUES (?, ?, ?, ?)"
     );
-    $stmt->execute([
-        ':user_id' => $userId,
-        ':title' => $title,
-        ':experiment_data' => $jsonPayload
-    ]);
+    if (!$stmt) {
+        sendResponse(500, false, "Could not prepare experiment save: " . $conn->error);
+    }
 
-    $newId = (int)$pdo->lastInsertId();
+    $stmt->bind_param("isss", $userId, $labType, $title, $jsonPayload);
+    if (!$stmt->execute()) {
+        $errMsg = $stmt->error;
+        $stmt->close();
+        sendResponse(500, false, "Experiment could not be saved: " . $errMsg);
+    }
 
-    echo json_encode([
-        'success' => true,
-        'message' => 'Experiment saved successfully.',
-        'data' => ['experiment_id' => $newId]
+    $newId = (int)$stmt->insert_id;
+    $stmt->close();
+
+    sendResponse(201, true, "Experiment saved successfully.", [
+        "experiment_id" => $newId,
+        "user_id" => $userId,
+        "lab_type" => $labType,
+        "title" => $title,
+        "experiment_data" => $sanitizedPayload
     ]);
-    exit;
 }
 
-if ($method === 'POST' && $action === 'delete') {
-    $experimentId = (int)($input['experiment_id'] ?? 0);
+if ($method === "POST" && $action === "delete") {
+    $experimentId = isset($input["experiment_id"]) ? (int)$input["experiment_id"] : 0;
     if ($experimentId <= 0) {
-        http_response_code(400);
-        echo json_encode([
-            'success' => false,
-            'message' => 'Invalid experiment ID.',
-            'data' => null
-        ]);
-        exit;
+        sendResponse(400, false, "Invalid experiment ID.");
     }
 
-    $stmt = $pdo->prepare(
-        "DELETE FROM experiments WHERE experiment_id = :experiment_id AND user_id = :user_id AND lab_type = 'algorithm'"
+    $stmt = $conn->prepare(
+        "DELETE FROM experiments WHERE experiment_id = ? AND user_id = ? AND lab_type = 'algorithm'"
     );
-    $stmt->execute([
-        ':experiment_id' => $experimentId,
-        ':user_id' => $userId
-    ]);
-
-    if ($stmt->rowCount() === 0) {
-        http_response_code(404);
-        echo json_encode([
-            'success' => false,
-            'message' => 'Experiment not found or access denied.',
-            'data' => null
-        ]);
-        exit;
+    if (!$stmt) {
+        sendResponse(500, false, "Could not prepare experiment delete: " . $conn->error);
     }
 
-    echo json_encode([
-        'success' => true,
-        'message' => 'Experiment deleted successfully.',
-        'data' => ['experiment_id' => $experimentId]
+    $stmt->bind_param("ii", $experimentId, $userId);
+    if (!$stmt->execute()) {
+        $stmt->close();
+        sendResponse(500, false, "Could not delete experiment.");
+    }
+
+    $affected = $stmt->affected_rows;
+    $stmt->close();
+
+    if ($affected === 0) {
+        sendResponse(404, false, "Experiment not found or access denied.");
+    }
+
+    sendResponse(200, true, "Experiment deleted successfully.", [
+        "experiment_id" => $experimentId
     ]);
-    exit;
 }
 
-http_response_code(405);
-echo json_encode([
-    'success' => false,
-    'message' => 'Unsupported request method or action.',
-    'data' => null
-]);
+sendResponse(405, false, "Unsupported request method or action.");
